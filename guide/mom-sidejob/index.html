@@ -50,13 +50,14 @@ img,video{max-width:100%}
 html.norb{--rb:0px}
 .rb{position:fixed;top:0;left:0;right:0;z-index:61;height:44px;background:#BEEB8C;color:#0B0F0C}
 html.norb .rb{display:none}
-.rb .in{height:100%;max-width:1320px;margin:0 auto;padding:0 56px 0 24px;display:flex;align-items:center;justify-content:center;gap:14px}
+.rb .in{height:100%;max-width:1320px;margin:0 auto;padding:0 96px 0 24px;display:flex;align-items:center;justify-content:center;gap:14px}
 .rb .ic{width:26px;height:26px;border-radius:7px;background:#0B0F0C;color:#BEEB8C;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .rb .tx{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rb .go2{flex:0 0 auto;border:0;cursor:pointer;background:#0B0F0C;color:#BEEB8C;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:800}
-.rb .x{position:absolute;right:12px;top:8px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#0B0F0C;font-size:22px;line-height:1;cursor:pointer}
+.rb .x{position:absolute;right:10px;top:8px;height:28px;padding:0 10px;border:1.5px solid rgba(11,15,12,.35);border-radius:999px;background:transparent;color:#0B0F0C;font:inherit;font-size:13px;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;gap:4px}
+.rb .x span[aria-hidden]{font-size:17px}
+html.pc .mo-t,html:not(.pc) .pc-t{display:none}
 .rb .x:hover{background:rgba(0,0,0,.08)}
-.rb .m{display:none}
 /* 바로가기 안내 창 */
 .pw{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;padding:16px}
 .pw.open{display:flex}
@@ -219,17 +220,17 @@ footer nav a{text-decoration:none;color:#C7CEC7;font-weight:600}
  .paper{padding:56px 0 80px}
  .scrollhint{display:none}
  .pill{top:calc(76px + var(--rb))}
- .rb .in{padding:0 44px 0 12px;gap:10px;justify-content:flex-start}.rb .tx{font-size:13px}.rb .go2{font-size:13px;padding:5px 11px}.rb .ic{display:none}.rb .d{display:none}.rb .m{display:inline}.pill a{padding:0 12px;font-size:14px}
+ .rb .in{padding:0 44px 0 12px;gap:10px;justify-content:flex-start}.rb .tx{font-size:13px}.rb .go2{font-size:13px;padding:5px 11px}.rb .ic{display:none}.rb .in{padding-right:80px}.rb .x{padding:0 8px}.pill a{padding:0 12px;font-size:14px}
 }
 @media(max-width:520px){.steps{grid-template-columns:1fr}.tb th,.tb td{font-size:15px;padding:16px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.scrollhint svg{animation:none}}
 </style>
-<script>try{if(sessionStorage.getItem('rbClosed')||matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.documentElement.classList.add('norb')}catch(e){}</script>
+<script>if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('pc');try{if(sessionStorage.getItem('rbClosed')||matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.documentElement.classList.add('norb')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://xn--5h5bv4an8u.com/#org", "name": "맘스크루", "alternateName": "Mom's Crew", "url": "https://xn--5h5bv4an8u.com/", "description": "파이업·띄부띄부·릴픽스 크리에이터 활동을 돕는 육아맘·주부 멘토 브랜드"}, {"@type": "WebSite", "@id": "https://xn--5h5bv4an8u.com/#site", "name": "맘스크루", "url": "https://xn--5h5bv4an8u.com/", "inLanguage": "ko-KR", "publisher": {"@id": "https://xn--5h5bv4an8u.com/#org"}}, {"@type": "Article", "headline": "육아맘·주부 부업, 집에서 시작하기 전 꼭 따져볼 5가지", "description": "육아맘·주부 부업을 집에서 시작하기 전 따져볼 5가지(시간·비용·광고 문구·도움·상품 비교)와 파이업·띄부띄부·릴픽스 비교표를 정리했어요.", "inLanguage": "ko-KR", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "author": {"@id": "https://xn--5h5bv4an8u.com/#org"}, "publisher": {"@id": "https://xn--5h5bv4an8u.com/#org"}, "mainEntityOfPage": "https://xn--5h5bv4an8u.com/guide/mom-sidejob/", "image": "https://xn--5h5bv4an8u.com/media/p05.webp"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://xn--5h5bv4an8u.com/"}, {"@type": "ListItem", "position": 2, "name": "육아맘·주부 부업", "item": "https://xn--5h5bv4an8u.com/guide/mom-sidejob/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "집에서 할 수 있는 육아맘 부업은 어떤 게 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "블로그·인스타 콘텐츠, 글쓰기 일감, 영상 편집처럼 시간과 장소를 스스로 정할 수 있는 일이 있어요. 이 페이지의 비교표에서 세 가지를 확인해 보세요."}}, {"@type": "Question", "name": "비용 없이 시작할 수 있는 부업도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "있을 수 있지만, 비용이 없다고 광고하면서 나중에 구매를 요구하는 경우도 있어요. 처음부터 총 비용과 환불 규정을 확인하세요. 맘스크루가 안내하는 세 상품은 시작 비용이 있어요."}}, {"@type": "Question", "name": "부업을 하다가 그만두면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "상품마다 환불 조건이 달라요. 파이업은 수령일부터 7일(미개봉), 띄부띄부는 포인트 지급 다음 날부터 7일(사용 시 불가), 릴픽스는 결제 전 확인이 필요해요."}}, {"@type": "Question", "name": "맘스크루는 어떤 곳인가요?", "acceptedAnswer": {"@type": "Answer", "text": "파이업·띄부띄부·릴픽스 크리에이터 활동을 돕는 멘토 브랜드예요. 가격은 본사 그대로이고, 마케팅 크루의 지원과 멘티 혜택을 더해 드려요."}}]}]}</script>
 </head>
 <body>
-<div class="rb" id="rb" role="region" aria-label="맘스크루 앱 설치"><div class="in"><span class="ic" aria-hidden="true">M</span><span class="tx"><span class="d">맘스크루 앱을 설치하고 바탕화면에서 바로 열어 보세요</span><span class="m">홈 화면에 맘스크루 앱 두기</span></span><button class="go2" type="button" id="pwBtn">앱 설치하기</button></div><button class="x" type="button" aria-label="앱 설치 안내 닫기">×</button></div>
-<div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwT"><div class="bx"><button class="cl" type="button" aria-label="닫기">×</button><h2 id="pwT">맘스크루 앱 설치</h2><p class="sub2" id="pwSub"></p><ol id="pwSteps"></ol><div class="row2" id="pwRow"></div></div></div>
+<div class="rb" id="rb" role="region" aria-label="바로가기 설치 안내"><div class="in"><span class="ic" aria-hidden="true">M</span><span class="tx"><span class="pc-t">맘스크루를 바탕화면에 바로가기로 설치해 두세요</span><span class="mo-t">홈 화면에 맘스크루 앱 두기</span></span><button class="go2" type="button" id="pwBtn"><span class="pc-t">바로가기 설치</span><span class="mo-t">앱 설치하기</span></button></div><button class="x" type="button" aria-label="안내 띠 닫기"><span>닫기</span> <span aria-hidden="true">×</span></button></div>
+<div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwT"><div class="bx"><button class="cl" type="button" aria-label="닫기">×</button><h2 id="pwT"><span class="pc-t">바탕화면 바로가기 설치</span><span class="mo-t">맘스크루 앱 설치</span></h2><p class="sub2" id="pwSub"></p><ol id="pwSteps"></ol><div class="row2" id="pwRow"></div></div></div>
 <header class="hd" id="hd"><div class="in">
 <a class="logo" href="/" aria-label="맘스크루 홈"><i aria-hidden="true">M</i>맘스크루</a>
 <nav class="gnb" aria-label="주요 메뉴"><a href="/">홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/benefit/">멘티 혜택</a><a href="/guide/mom-sidejob/" aria-current=page>부업 가이드</a></nav>
@@ -330,14 +331,16 @@ var SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="c
 function box(sub,steps,btns){document.getElementById('pwSub').textContent=sub;document.getElementById('pwSteps').innerHTML=steps.map(function(t){return '<li><span>'+t+'</span></li>'}).join('');document.getElementById('pwRow').innerHTML=btns;pw.classList.add('open');var c=pw.querySelector('.cl');c.focus()}
 function dl(){var u=location.origin+'/',n,t;if(mac){n='맘스크루.webloc';t='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>'+u+'</string></dict></plist>\n'}else{n='맘스크루.url';t='[InternetShortcut]\r\nURL='+u+'\r\nIconFile='+location.origin+'/favicon.ico\r\nIconIndex=0\r\n'}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/octet-stream'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 function open2(){
+ var pc=document.documentElement.classList.contains('pc');
+ if(pc&&dp){box('누르면 바탕화면에 맘스크루 바로가기가 생겨요',['아래 바로 설치를 눌러요','열리는 창에서 설치를 눌러요','바탕화면이나 시작 메뉴의 맘스크루 아이콘으로 열어요'],'<button class="bt" type="button" data-inst>바로 설치</button><button class="bt gh" type="button" data-dl>바로가기 파일 받기</button><button class="bt gh" type="button" data-x>닫기</button>');return}
  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
  if(kakao&&and){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
- if(inapp){box('지금 앱 안의 브라우저에서는 바로가기를 만들 수 없어요',['오른쪽 위 또는 아래 메뉴 버튼을 눌러요',ios?'Safari로 열기를 눌러요':'다른 브라우저로 열기를 눌러요','열린 창에서 앱 설치하기를 다시 눌러요'],'<button class="bt gh" type="button" data-x>확인</button>');return}
- if(ios){box('Safari에서 두 번만 누르면 돼요',['화면 아래 공유 버튼 '+SHARE+' 을 눌러요','홈 화면에 추가를 눌러요','오른쪽 위 추가를 누르면 끝이에요'],'<button class="bt gh" type="button" data-x>확인</button>');return}
- if(and){box('브라우저 메뉴에서 바로 추가할 수 있어요',[samsung?'화면 아래 메뉴 ☰ 를 눌러요':'오른쪽 위 메뉴 ⋮ 를 눌러요',samsung?'현재 페이지 추가에서 홈 화면을 눌러요':'홈 화면에 추가를 눌러요','추가를 누르면 홈 화면에 맘스크루 아이콘이 생겨요'],'<button class="bt gh" type="button" data-x>확인</button>');return}
- box('크롬이나 엣지 주소창 오른쪽의 설치 아이콘을 누르면 앱으로 설치돼요',['주소창 오른쪽 설치 아이콘 또는 메뉴의 앱 설치를 눌러요','설치가 안 보이면 아래 버튼으로 바로가기 파일을 받아요','받은 파일을 바탕화면에 두고 더블클릭하면 바로 열려요'],'<button class="bt" type="button" data-dl>바로가기 파일 받기</button><button class="bt gh" type="button" data-x>닫기</button>')}
+ if(inapp){box('지금 앱 안의 브라우저에서는 바로가기를 만들 수 없어요',['오른쪽 위 또는 아래 메뉴 버튼을 눌러요',ios?'Safari로 열기를 눌러요':'다른 브라우저로 열기를 눌러요','열린 창에서 설치 버튼을 다시 눌러요'],'<button class="bt gh" type="button" data-x>닫기</button>');return}
+ if(ios){box('Safari에서 두 번만 누르면 돼요',['화면 아래 공유 버튼 '+SHARE+' 을 눌러요','홈 화면에 추가를 눌러요','오른쪽 위 추가를 누르면 끝이에요'],'<button class="bt gh" type="button" data-x>닫기</button>');return}
+ if(and){box('브라우저 메뉴에서 바로 추가할 수 있어요',[samsung?'화면 아래 메뉴 ☰ 를 눌러요':'오른쪽 위 메뉴 ⋮ 를 눌러요',samsung?'현재 페이지 추가에서 홈 화면을 눌러요':'홈 화면에 추가를 눌러요','추가를 누르면 홈 화면에 맘스크루 아이콘이 생겨요'],'<button class="bt gh" type="button" data-x>닫기</button>');return}
+ box('바로가기 파일을 받아 바탕화면에 두면 끝이에요',['아래 바로가기 파일 받기를 눌러요','받은 맘스크루 파일을 바탕화면으로 옮겨요','더블클릭하면 맘스크루가 바로 열려요'],'<button class="bt" type="button" data-dl>바로가기 파일 받기</button><button class="bt gh" type="button" data-x>닫기</button>')}
 if(rb){document.getElementById('pwBtn').addEventListener('click',open2);rb.querySelector('.x').addEventListener('click',function(){document.documentElement.classList.add('norb');try{sessionStorage.setItem('rbClosed','1')}catch(e){}})}
-pw.addEventListener('click',function(e){if(e.target===pw||e.target.closest('.cl,[data-x]'))pw.classList.remove('open');if(e.target.closest('[data-dl]'))dl()});
+pw.addEventListener('click',function(e){if(e.target===pw||e.target.closest('.cl,[data-x]'))pw.classList.remove('open');if(e.target.closest('[data-dl]'))dl();if(e.target.closest('[data-inst]')&&dp){pw.classList.remove('open');dp.prompt();dp.userChoice.then(function(){dp=null})}});
 addEventListener('keydown',function(e){if(e.key==='Escape')pw.classList.remove('open')});
 var hd=document.getElementById('hd');function sc(){hd.classList.toggle('sc',scrollY>20)}sc();addEventListener('scroll',sc,{passive:true});
 var b=document.querySelector('.burger'),m=document.getElementById('mnav');
