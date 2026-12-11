@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script id="kakao-sdk-v1" src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
 <title>맘스크루 | 파이업·띄부띄부·릴픽스 육아맘·주부 부업 크루</title>
 <meta name="description" content="파이업·띄부띄부·릴픽스를 알아보는 육아맘·주부를 위한 부업 크루. 본사 공식 가격 그대로, 한 명의 멘토가 아닌 마케팅 크루가 콘텐츠부터 홍보까지 함께합니다.">
 <link rel="canonical" href="https://xn--5h5bv4an8u.com/">
@@ -14,10 +15,12 @@
 <meta property="og:title" content="맘스크루 | 파이업·띄부띄부·릴픽스 육아맘·주부 부업 크루">
 <meta property="og:description" content="파이업·띄부띄부·릴픽스를 알아보는 육아맘·주부를 위한 부업 크루. 본사 공식 가격 그대로, 한 명의 멘토가 아닌 마케팅 크루가 콘텐츠부터 홍보까지 함께합니다.">
 <meta property="og:url" content="https://xn--5h5bv4an8u.com/">
-<meta property="og:image" content="https://xn--5h5bv4an8u.com/og-momscrew.png">
+<meta property="og:image" content="https://xn--5h5bv4an8u.com/og-momscrew-v4.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="맘스크루 · 어차피 시작한다면, 맘스크루와 함께.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#08482D">
+<meta name="twitter:image" content="https://xn--5h5bv4an8u.com/og-momscrew-v4.jpg">
+<meta name="theme-color" content="#0B0F0C">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <!-- MOMSCREW-SEO:verify -->
@@ -25,22 +28,169 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap">
 <style>
-html,body{background:#F5F8EF}
+html,body{background:#0B0F0C}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,sans-serif;color:#101410;background:#F5F8EF;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
-[style*="border-radius:999px"]{white-space:nowrap}
-a{color:#08482D}a:hover{color:#063823}
-img{max-width:100%}
-.mbar{display:none}
-@media(max-width:640px){
- h1{font-size:30px!important;letter-spacing:-0.6px!important}
- h2{font-size:23px!important}
- main.art{padding:28px 18px 64px!important}
- .hide-m{display:none!important}
- .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #DCE3D2;padding:8px 16px calc(12px + env(safe-area-inset-bottom));flex-direction:column;align-items:center;gap:6px}
- body{padding-bottom:96px}
- .pad-m{padding-left:18px!important;padding-right:18px!important;padding-top:56px!important;padding-bottom:56px!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,sans-serif;color:#fff;background:#0B0F0C;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+a{color:inherit}
+img,video{max-width:100%}
+:focus-visible{outline:3px solid #BEEB8C;outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+.lab{margin:0;font-size:20px;font-weight:700;letter-spacing:.06em;color:#BEEB8C;text-transform:uppercase}
+.big{margin:0;font-size:clamp(40px,5.6vw,70px);line-height:1.2;font-weight:900;letter-spacing:-.01em}
+.big em{font-style:normal;color:#BEEB8C}
+.mut{color:rgba(255,255,255,.7)}
+.fn{margin:0;font-size:14px;line-height:1.75;color:#9AA39A;letter-spacing:.02em}
+/* 헤더: 투명 + 망점 페이드 (카카오스타일 방식) */
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;height:72px}
+.hd::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,15,12,.85),rgba(11,15,12,0));pointer-events:none}
+.hd::after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(11,15,12,0) 1px,#0B0F0C 1px);background-size:4px 4px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .3s;pointer-events:none}
+.hd.sc::after{opacity:1}
+.hd .in{position:relative;z-index:1;height:100%;max-width:1320px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:900;font-size:21px;letter-spacing:-.4px}
+.logo i{width:32px;height:32px;border-radius:10px;background:#BEEB8C;color:#0B0F0C;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:17px}
+.gnb{display:flex;gap:30px;align-items:center}
+.gnb a{font-size:17px;font-weight:600;text-decoration:none;color:rgba(255,255,255,.86);white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
+.gnb a:hover{color:#fff}
+.gnb a[aria-current]{color:#BEEB8C;border-color:#BEEB8C}
+.kakao-cta.navk{font-size:14px;padding:9px 14px;border-radius:10px;gap:7px;box-shadow:none}
+.kakao-cta.navk .kicon{width:18px;height:18px}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;padding:10px}
+.burger span{display:block;height:2px;background:#fff;margin:6px 0;transition:transform .3s,opacity .3s}
+.mnav{position:fixed;inset:0;z-index:55;background:#0B0F0C;padding:96px 28px 40px;display:flex;flex-direction:column;gap:6px;transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.mnav.open{transform:none;visibility:visible}
+.mnav a{font-size:30px;font-weight:800;text-decoration:none;color:#fff;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mnav a[aria-current]{color:#BEEB8C}
+.mnav .kakao-cta{margin-top:24px}
+body.menu .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu .burger span:nth-child(2){opacity:0}
+body.menu .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+/* 등장 모션 */
+.rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+/* 섹션 인트로 (회전 라벨) */
+.intro{position:relative;min-height:min(78vh,728px);display:flex;align-items:center}
+.intro .wrap{width:100%;padding-left:200px}
+.vlab{position:absolute;left:40px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:center;width:200px;margin-left:-60px;text-align:center}
+.slogan{min-height:100vh;display:flex;align-items:center}
+.slogan .big{font-size:clamp(46px,7vw,96px);color:#BEEB8C;line-height:1.18}
+.slogan .lab{margin-bottom:28px}
+/* 서비스 (알약 탭 + 패널) */
+.pill{position:sticky;top:86px;z-index:20;display:flex;align-items:flex-start;justify-content:center;pointer-events:none;height:0}
+.pill .p{pointer-events:auto;display:flex;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pill a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:800;color:#0B0F0C;text-decoration:none;transition:background .25s,color .25s}
+.pill a.on{background:#0B0F0C;color:#BEEB8C}
+.svc{padding:150px 0 120px}
+.svc.light{background:#F5F8EF;color:#101410}
+.svc.light .mut{color:#4A514A}.svc.light .fn{color:#6B726B}.svc.light .lab{color:#08482D}
+.svc .nm{margin:0 0 56px;font-size:clamp(84px,15vw,200px);line-height:.95;font-weight:900;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px #BEEB8C}
+.svc.light .nm{-webkit-text-stroke-color:#08482D}
+.svc .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+.svc video{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;display:block;background:#1c2a20}
+.svc .what{margin:14px 0 40px;font-size:clamp(20px,2vw,24px);line-height:1.6;font-weight:600}
+.stat{padding:18px 0;border-top:1px solid rgba(255,255,255,.14)}
+.svc.light .stat{border-color:rgba(0,0,0,.12)}
+.stat dt{font-size:clamp(18px,1.8vw,22px);font-weight:700;color:#BEEB8C;margin:0 0 6px}
+.svc.light .stat dt{color:#08482D}
+.stat dd{margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:18px;font-weight:800;color:#BEEB8C;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:4px}
+.svc.light .go{color:#08482D}
+/* 표 */
+.tb{overflow-x:auto;border-top:2px solid #BEEB8C}
+.tb table{width:100%;min-width:760px;border-collapse:collapse}
+.tb th,.tb td{padding:20px 18px;text-align:left;font-size:17px;line-height:1.6;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
+.tb thead th{font-size:15px;color:#BEEB8C;font-weight:700;letter-spacing:.02em}
+.tb tbody th{font-weight:700;white-space:nowrap;color:#fff}
+.tb td{color:rgba(255,255,255,.75)}
+.tb td.hl{color:#fff;font-weight:600}
+/* 크루 가치 리스트 */
+.vals{display:grid;grid-template-columns:260px minmax(0,1fr);gap:60px;padding-bottom:140px}
+.vnav{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.vnav a{font-size:17px;font-weight:700;color:rgba(255,255,255,.4);text-decoration:none;transition:color .25s}
+.vnav a.on{color:#fff}
+.vnav a.on::before{content:'— ';color:#BEEB8C}
+.val{padding:0 0 120px;scroll-margin-top:140px}
+.val .t{display:flex;align-items:center;gap:16px;margin:0 0 20px;font-size:clamp(32px,4vw,56px);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.val .t img{width:clamp(56px,6vw,80px);height:auto;flex:0 0 auto}
+.val p{margin:0 0 36px;font-size:clamp(19px,1.9vw,24px);line-height:1.6;font-weight:600;color:rgba(255,255,255,.7);max-width:720px}
+.val .ph{width:100%;max-width:720px;aspect-ratio:592/355;object-fit:cover;display:block;background:#1c2a20}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{font-size:15px;font-weight:600;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;color:rgba(255,255,255,.85)}
+/* 혜택 타임라인 (보이는 단계만 진하게) */
+.tl{position:relative}
+.tl .row{display:grid;grid-template-columns:240px 1px minmax(0,1fr);gap:0 48px;padding:0 0 64px;color:rgba(255,255,255,.4);transition:color .4s}
+.tl .row.on{color:#fff}
+.tl .row .yr{font-size:22px;font-weight:800;line-height:1.4}
+.tl .row .yr small{display:block;font-size:15px;font-weight:600;color:inherit;opacity:.75;margin-top:4px}
+.tl .row .ln{background:rgba(255,255,255,.25);position:relative}
+.tl .row.on .ln::before{content:'';position:absolute;left:-5px;top:8px;width:11px;height:11px;border-radius:50%;background:#BEEB8C}
+.tl .row ul{margin:0;padding:0;list-style:none;font-size:20px;line-height:1.55;font-weight:500}
+.tl .row li{margin:0 0 6px}
+/* 단계 */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.steps .n{font-size:clamp(56px,6vw,84px);font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px #BEEB8C}
+.steps h3{margin:18px 0 10px;font-size:24px;font-weight:800}
+.steps p{margin:0;font-size:17px;line-height:1.65;color:rgba(255,255,255,.7)}
+/* FAQ */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px}
+.faq h3{margin:0 0 12px;font-size:22px;font-weight:800;line-height:1.45}
+.faq h3::before{content:'Q. ';color:#BEEB8C}
+.faq p{margin:0;font-size:17px;line-height:1.75;color:rgba(255,255,255,.7)}
+/* 마지막 CTA */
+.endcta{padding:160px 0;text-align:left}
+.endcta .big{font-size:clamp(46px,7vw,96px);line-height:1.15}
+.endcta .sub{margin:28px 0 40px;font-size:clamp(18px,1.8vw,22px);line-height:1.7;color:rgba(255,255,255,.7);max-width:720px}
+/* 푸터 */
+footer{border-top:1px solid rgba(255,255,255,.1);padding:64px 0 120px;color:#9AA39A;font-size:14px;line-height:1.8}
+footer .co{font-size:22px;font-weight:800;color:#fff;margin:0 0 14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0}
+footer nav a{text-decoration:none;color:#C7CEC7;font-weight:600}
+/* 서브페이지 */
+.sub-hero{padding:180px 0 90px}
+.sub-hero .crumb{margin:0 0 26px;font-size:14px;color:#9AA39A}
+.sub-hero .crumb a{color:#9AA39A}
+.sub-hero h1{margin:18px 0 24px;font-size:clamp(38px,5vw,64px);line-height:1.22;font-weight:900;letter-spacing:-.02em}
+.sub-hero .lead{margin:0 0 14px;max-width:820px;font-size:clamp(18px,1.8vw,22px);line-height:1.7;font-weight:600;color:rgba(255,255,255,.75)}
+.sub-hero .hero-img{margin-top:56px;width:100%;aspect-ratio:1344/600;object-fit:cover;display:block;background:#1c2a20}
+.paper{background:#F5F8EF;color:#101410;padding:90px 0 110px}
+.paper .art{max-width:860px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:48px}
+.paper .kakao-cta{align-self:flex-start}
+/* SCROLL 표시 */
+.scrollhint{position:absolute;left:28px;bottom:36px;z-index:3;display:flex;align-items:center;gap:10px;transform:rotate(-90deg);transform-origin:left bottom;font-size:13px;font-weight:800;letter-spacing:.2em;color:#BEEB8C;text-decoration:none}
+.scrollhint svg{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+@media(max-width:1080px){.gnb{gap:18px}.gnb a{font-size:15px}}
+@media(max-width:900px){
+ .wrap{padding:0 22px}
+ .gnb,.hd .navk{display:none}
+ .burger{display:block}
+ .hd{height:64px}.hd .in{padding:0 18px}
+ .intro{min-height:auto;padding:120px 0 72px;flex-direction:column;align-items:stretch}
+ .intro .vlab{padding:0 22px}
+ .intro .wrap{padding-left:22px}
+ .vlab{position:static;transform:none;width:auto;margin:0 0 18px;text-align:left}
+ .slogan{min-height:auto;padding:130px 0}
+ .svc{padding:110px 0 80px}
+ .svc .grid{grid-template-columns:1fr;gap:32px}
+ .svc .nm{margin-bottom:32px}
+ .vals{grid-template-columns:1fr;gap:0}
+ .vnav{position:sticky;top:64px;z-index:10;flex-direction:row;gap:20px;overflow-x:auto;background:#0B0F0C;padding:14px 22px;margin:0 -22px 28px;scrollbar-width:none;white-space:nowrap}
+ .vnav::-webkit-scrollbar{display:none}
+ .vnav a{font-size:15px}.vnav a.on::before{content:''}
+ .val{padding-bottom:80px;scroll-margin-top:130px}
+ .tl .row{grid-template-columns:1fr;gap:10px;padding-bottom:40px}
+ .tl .row .ln{display:none}
+ .tl .row ul{font-size:18px}
+ .steps{grid-template-columns:1fr 1fr;gap:32px 20px}
+ .faq{grid-template-columns:1fr;gap:36px}
+ .endcta{padding:110px 0}
+ .sub-hero{padding:120px 0 60px}
+ .paper{padding:56px 0 80px}
+ .scrollhint{display:none}
+ .pill{top:76px}.pill a{padding:0 12px;font-size:14px}
 }
+@media(max-width:520px){.steps{grid-template-columns:1fr}.tb th,.tb td{font-size:15px;padding:16px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.scrollhint svg{animation:none}}
 
 .hero{position:relative;overflow:hidden;background:#F5F8EF;padding:clamp(22px,3vw,40px) 0 clamp(36px,4vw,56px)}
 .hero-copy{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -78,20 +228,30 @@ img{max-width:100%}
 @media(max-width:820px){.badge{font-size:13px;white-space:nowrap}.badge b{font-size:11px}.badge .d{display:none}.badge .m{display:inline}.note{display:none}}
 @media(prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none;filter:none}.draw{animation:none;stroke-dashoffset:0}.reel .tile video{display:none}}
 
-::selection{background:#DAE7C7}
-header{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://xn--5h5bv4an8u.com/#org", "name": "맘스크루", "alternateName": "Mom's Crew", "url": "https://xn--5h5bv4an8u.com/", "description": "파이업·띄부띄부·릴픽스 크리에이터 활동을 돕는 육아맘·주부 멘토 브랜드"}, {"@type": "WebSite", "@id": "https://xn--5h5bv4an8u.com/#site", "name": "맘스크루", "url": "https://xn--5h5bv4an8u.com/", "inLanguage": "ko-KR", "publisher": {"@id": "https://xn--5h5bv4an8u.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "맘스크루와 시작하면 가격이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 파이업·띄부띄부·릴픽스 모두 본사 공식 가격 그대로예요. 맘스크루와의 차이는 가격이 아니라 크루 지원과 멘티 혜택이에요."}}, {"@type": "Question", "name": "세 가지 중 무엇부터 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정답은 없어요. 비용 부담을 낮추고 싶다면 파이업 베이직(365,000원)이, 글이나 영상 일을 원한다면 띄부띄부·릴픽스가 맞을 수 있어요. 상담에서 일정과 예산을 보고 함께 정해요."}}, {"@type": "Question", "name": "아이가 어려도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "짧게 나눠서 할 수 있도록 하루 30분 루틴 예시를 드려요. 다만 꾸준한 활동이 필요하니 상담에서 내 일정에 맞는지 먼저 확인해 보세요."}}, {"@type": "Question", "name": "꼭 수익이 나나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요, 보장되지 않아요. 파이업은 매출이 없는 날 장려금이 없고, 띄부띄부·릴픽스 일감과 단가도 본사 사정에 따라 바뀔 수 있어요."}}, {"@type": "Question", "name": "이미 다른 링크로 파이업에 가입했어요.", "acceptedAnswer": {"@type": "Answer", "text": "파이업은 처음 가입한 링크 기준으로 소개 관계가 정해지고 바뀌지 않아요(본사 공식). 맘스크루 크루 지원을 받을 수 있는 범위는 상담에서 확인해 주세요."}}, {"@type": "Question", "name": "환불은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "파이업은 수령일부터 7일 이내 단순 변심 환불이 가능해요(개봉·사용 시 불가). 띄부띄부는 포인트 지급 다음 날부터 7일 이내, 프로그램을 1회라도 쓰면 환불이 안 돼요. 릴픽스는 상담 시 본사 기준을 안내해 드려요."}}, {"@type": "Question", "name": "판매나 SNS 경험이 없어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "첫 2주 온보딩에서 강의와 첫 콘텐츠 만들기를 순서대로 진행해요. 콘텐츠 주제와 구성은 크루가 함께 잡아 드려요."}}, {"@type": "Question", "name": "맘스크루 혜택은 본사 혜택인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 블로그 자동 포스팅 프로그램, 홈페이지, 건강검진 할인권 같은 멘티 혜택은 맘스크루가 별도로 드리는 혜택이에요."}}]}]}</script>
+.hero{background:#0B0F0C;padding-top:clamp(104px,9vw,130px)}
+.hero h1{color:#fff}
+.hero h1 em{color:#BEEB8C}
+.hero .sub{color:rgba(255,255,255,.72)}
+.badge{background:rgba(190,235,140,.14);color:#BEEB8C}
+.badge b{background:#BEEB8C;color:#0B0F0C}
+.note,.note path{color:#BEEB8C;stroke:#BEEB8C}
+.ring{border-color:#BEEB8C}
+.cta-sub{color:#BEEB8C!important}
+.hero .fine{color:#8E978E}
+.reel .play{background:rgba(11,15,12,.62);color:#fff}
+.reel .card{background-color:#1c2a20}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://xn--5h5bv4an8u.com/#org", "name": "맘스크루", "alternateName": "Mom's Crew", "url": "https://xn--5h5bv4an8u.com/", "description": "파이업·띄부띄부·릴픽스 크리에이터 활동을 돕는 육아맘·주부 멘토 브랜드"}, {"@type": "WebSite", "@id": "https://xn--5h5bv4an8u.com/#site", "name": "맘스크루", "url": "https://xn--5h5bv4an8u.com/", "inLanguage": "ko-KR", "publisher": {"@id": "https://xn--5h5bv4an8u.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "맘스크루와 시작하면 가격이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 파이업·띄부띄부·릴픽스 모두 본사 공식 가격 그대로예요. 맘스크루와의 차이는 가격이 아니라 크루 지원과 멘티 혜택이에요."}}, {"@type": "Question", "name": "세 가지 중 무엇부터 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "정답은 없어요. 비용 부담을 낮추고 싶다면 파이업 베이직(365,000원)이, 글이나 영상 일을 원한다면 띄부띄부·릴픽스가 맞을 수 있어요. 상담에서 일정과 예산을 보고 함께 정해요."}}, {"@type": "Question", "name": "아이가 어려도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "짧게 나눠서 할 수 있도록 하루 30분 루틴 예시를 드려요. 다만 꾸준한 활동이 필요하니 상담에서 내 일정에 맞는지 먼저 확인해 보세요."}}, {"@type": "Question", "name": "꼭 수익이 나나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요, 보장되지 않아요. 파이업은 매출이 없는 날 장려금이 없고, 띄부띄부·릴픽스 일감과 단가도 본사 사정에 따라 바뀔 수 있어요."}}, {"@type": "Question", "name": "이미 다른 링크로 파이업에 가입했어요.", "acceptedAnswer": {"@type": "Answer", "text": "파이업은 처음 가입한 링크 기준으로 소개 관계가 정해지고 바뀌지 않아요(본사 공식). 맘스크루 크루 지원을 받을 수 있는 범위는 상담에서 확인해 주세요."}}, {"@type": "Question", "name": "환불은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "파이업은 수령일부터 7일 이내 단순 변심 환불이 가능해요(개봉·사용 시 불가). 띄부띄부는 포인트 지급 다음 날부터 7일 이내, 프로그램을 1회라도 쓰면 환불이 안 돼요. 릴픽스는 상담 시 본사 기준을 안내해 드려요."}}, {"@type": "Question", "name": "판매나 SNS 경험이 없어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "녹화 교육을 보고 첫 콘텐츠를 만드는 순서대로 진행해요. 콘텐츠 주제와 구성은 크루가 함께 잡아 드려요."}}, {"@type": "Question", "name": "맘스크루 혜택은 본사 혜택인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 블로그 자동 포스팅 프로그램, 홈페이지, 건강검진 할인권 같은 멘티 혜택은 맘스크루가 별도로 드리는 혜택이에요."}}]}]}</script>
 </head>
 <body>
-<header style="position:sticky;top:0;z-index:40;background:rgba(245,248,239,.88);border-bottom:1px solid #DCE3D2">
-<div style="max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px">
-<a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#101410"><span aria-hidden="true" style="width:34px;height:34px;border-radius:10px;background:#08482D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px">M</span><span style="font-weight:900;font-size:21px;letter-spacing:-0.5px">맘스크루</span></a>
-<nav aria-label="페이지 바로가기" class="hide-m" style="display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;font-weight:500">
-<a href="#compare" style="color:#101410;text-decoration:none">파이업·띄부띄부·릴픽스</a><a href="#why" style="color:#101410;text-decoration:none">왜 맘스크루</a><a href="#crew" style="color:#101410;text-decoration:none">크루 소개</a><a href="#benefit" style="color:#101410;text-decoration:none">멘티 혜택</a><a href="#faq" style="color:#101410;text-decoration:none">자주 묻는 질문</a></nav>
-<a href="#apply" class="hide-m" style="background:#08482D;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:0 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center">무료 설명회 신청</a>
+<header class="hd" id="hd"><div class="in">
+<a class="logo" href="/" aria-label="맘스크루 홈"><i aria-hidden="true">M</i>맘스크루</a>
+<nav class="gnb" aria-label="주요 메뉴"><a href="/" aria-current=page>홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/benefit/">멘티 혜택</a><a href="/guide/mom-sidejob/">부업 가이드</a></nav>
+<button type="button" class="kakao-normal-btn kakao-cta navk" disabled><svg class="kicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg><span class="kakao-btn-text">카톡으로 신청하기</span></button>
+<button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div></header>
-<main>
-<section id="top" class="hero" aria-labelledby="hero-title">
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="/" aria-current=page>홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/benefit/">멘티 혜택</a><a href="/guide/mom-sidejob/">부업 가이드</a><button type="button" class="kakao-normal-btn kakao-cta full" disabled><svg class="kicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg><span class="kakao-btn-text">카톡으로 신청하기</span></button></nav>
+<main><section id="top" class="hero" aria-labelledby="hero-title">
 <div class="hero-copy">
 <p class="badge rise" style="animation-delay:.1s"><b>파이업·띄부띄부·릴픽스</b><span class="d">육아맘·주부를 위한 부업 크루</span><span class="m">육아맘 부업 크루</span></p>
 <h1 id="hero-title"><span class="rise" style="animation-delay:.22s">어차피 시작한다면,</span><span class="rise" style="animation-delay:.36s"><em>맘스크루</em>와 함께.</span></h1>
@@ -100,89 +260,283 @@ header{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}</style>
 <div class="note n3 rise" style="animation-delay:1s" aria-hidden="true"><img src="/media/s21.gif" width="104" height="104" alt="" style="display:block;transform:rotate(-8deg)"></div>
 <div class="note n1 rise" style="animation-delay:1.05s" aria-hidden="true">집에서 찍는<br>짧은 콘텐츠<svg width="120" height="150" style="left:-50px;top:62px"><path class="draw" style="--len:240" d="M70 4 C 40 40, 10 70, 30 120 M30 120 l-12 -10 M30 120 l10 -14"/></svg></div>
 <div class="reel rise" id="reel" style="animation-delay:.6s" aria-label="육아맘이 만드는 짧은 콘텐츠 예시 영상"><div class="card" data-i="0" style="background-image:url(/media/p01.webp)" role="img" aria-label="블로그 글 장면 (AI 예시 이미지)"><span class="play">블로그 글</span></div><div class="card" data-i="1" style="background-image:url(/media/p02.webp)" role="img" aria-label="제품 촬영 장면 (AI 예시 이미지)"><span class="play">제품 촬영</span></div><div class="card" data-i="2" style="background-image:url(/media/p03.webp)" role="img" aria-label="숏폼 편집 장면 (AI 예시 이미지)"><span class="play">숏폼 편집</span></div><div class="card" data-i="3" style="background-image:url(/media/p04.webp)" role="img" aria-label="제품 기록 장면 (AI 예시 이미지)"><span class="play">제품 기록</span></div><div class="card" data-i="4" style="background-image:url(/media/p05.webp)" role="img" aria-label="나레이션 장면 (AI 예시 이미지)"><span class="play">나레이션</span></div><div class="card" data-i="5" style="background-image:url(/media/p06.webp)" role="img" aria-label="AI 원고 장면 (AI 예시 이미지)"><span class="play">AI 원고</span></div><div class="card" data-i="6" style="background-image:url(/media/p07.webp)" role="img" aria-label="육퇴 후 피드백 장면 (AI 예시 이미지)"><span class="play">육퇴 후 피드백</span></div><div class="card" data-i="7" style="background-image:url(/media/p08.webp)" role="img" aria-label="콘텐츠 계획 장면 (AI 예시 이미지)"><span class="play">콘텐츠 계획</span></div><div class="card" data-i="8" style="background-image:url(/media/p02.webp)" role="img" aria-label="제품 촬영 장면 (AI 예시 이미지)"><span class="play">제품 촬영</span></div><div class="card" data-i="9" style="background-image:url(/media/p05.webp)" role="img" aria-label="나레이션 장면 (AI 예시 이미지)"><span class="play">나레이션</span></div></div>
-<div class="cta-wrap rise" style="animation-delay:.8s"><div style="display:flex;flex-direction:column;align-items:center"><div class="ring"><a class="cta-main" href="#apply">무료 설명회 신청하기 <span aria-hidden="true">→</span></a></div>
-<a class="cta-sub" href="#compare">세 가지 먼저 비교하기 →</a>
+<div class="cta-wrap rise" style="animation-delay:.8s"><div style="display:flex;flex-direction:column;align-items:center"><div class="ring"><button type="button" class="kakao-normal-btn kakao-cta lg" disabled><svg class="kicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg><span class="kakao-btn-text">카톡으로 신청하기</span></button></div>
+<a class="cta-sub" href="#services">파이업·띄부띄부·릴픽스 먼저 비교하기 →</a>
 <p class="fine">본사 공식 가격 그대로 · 수익은 보장되지 않습니다</p></div></div>
 <div class="note n2 rise" style="animation-delay:1.15s" aria-hidden="true">설명회는 무료!<svg width="70" height="50" style="right:-74px;top:-8px"><path class="draw" style="--len:90" d="M4 30 C 24 10, 44 8, 64 18 M64 18 l-12 -6 M64 18 l-8 10"/></svg></div>
-</section>
-<section style="border-bottom:1px solid #DCE3D2"><div style="max-width:1180px;margin:0 auto;padding:22px 24px;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:center"><span style="font-size:15px;font-weight:700;color:#3F443F;margin-right:6px">이런 분들이 크루와 시작해요</span><span style="font-size:14px;font-weight:500;background:#EBF1E1;padding:8px 14px;border-radius:999px">아이 키우는 엄마</span><span style="font-size:14px;font-weight:500;background:#EBF1E1;padding:8px 14px;border-radius:999px">전업주부</span><span style="font-size:14px;font-weight:500;background:#EBF1E1;padding:8px 14px;border-radius:999px">경력 단절 후 다시 시작</span><span style="font-size:14px;font-weight:500;background:#EBF1E1;padding:8px 14px;border-radius:999px">첫 부업</span><span style="font-size:14px;font-weight:500;background:#EBF1E1;padding:8px 14px;border-radius:999px">하루 30분부터</span><span style="font-size:14px;font-weight:500;background:#EBF1E1;padding:8px 14px;border-radius:999px">집에서 하는 일</span></div></section>
-<section id="compare" class="pad-m" style="max-width:1180px;margin:0 auto;padding:96px 24px">
-<p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#08482D"><img src="/media/s26.gif" width="56" height="56" alt="" aria-hidden="true" loading="lazy" style="display:inline-block;vertical-align:middle;margin-right:6px">알아보는 중이라면</p>
-<h2 style="margin:0 0 12px;font-size:38px;font-weight:900;letter-spacing:-1px">세 가지, 이것만 먼저 확인하세요</h2>
-<p style="margin:0 0 40px;font-size:17px;line-height:1.7;color:#5E5E61;max-width:720px">세 상품 모두 같은 본사(주식회사 제이비엠파트너스)가 운영해요. 무엇을 하는 일인지, 시작 비용이 얼마인지 공식 기준으로 정리했어요.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px"><div style="border:1px solid #DCE3D2;border-radius:20px;padding:12px 12px 26px;display:flex;flex-direction:column;gap:14px;background:#fff">
-<video autoplay muted loop playsinline preload="metadata" poster="/media/p04.webp" aria-hidden="true" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#DAE7C7"><source src="/media/v31.mp4" type="video/mp4"></video>
-<div style="padding:0 16px;display:flex;flex-direction:column;gap:14px;flex:1">
-<span style="align-self:flex-start;font-size:13px;font-weight:700;color:#08482D;background:#DAE7C7;padding:5px 12px;border-radius:999px">제품 + 홍보</span>
-<h3 style="margin:0;font-size:24px;font-weight:900">파이업</h3>
-<p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">룰루뷰 화장품을 써 보고 블로그·인스타에 알리는 크리에이터 활동이에요. 판매·결제·배송은 본사가 직접 해요.</p>
-<div style="background:#F2F6EA;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5E5E61">시작 비용 (공식 판매가)</span><span style="font-size:18px;font-weight:700">크리에이터 세트 365,000원</span></div>
-<p style="margin:0;font-size:14px;line-height:1.6;color:#5E5E61">비용 부담을 낮춰 가볍게 시작하고 싶은 분</p>
-<a href="/pieup/" style="margin-top:auto;font-size:15px;font-weight:700">파이업 자세히 보기 →</a></div></div><div style="border:1px solid #DCE3D2;border-radius:20px;padding:12px 12px 26px;display:flex;flex-direction:column;gap:14px;background:#fff">
-<video autoplay muted loop playsinline preload="metadata" poster="/media/p10.webp" aria-hidden="true" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#DAE7C7"><source src="/media/v32.mp4" type="video/mp4"></video>
-<div style="padding:0 16px;display:flex;flex-direction:column;gap:14px;flex:1">
-<span style="align-self:flex-start;font-size:13px;font-weight:700;color:#08482D;background:#DAE7C7;padding:5px 12px;border-radius:999px">글쓰기</span>
-<h3 style="margin:0;font-size:24px;font-weight:900">띄부띄부</h3>
-<p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">AI 원고 도구로 광고주가 의뢰한 홍보글을 쓰거나 검수하는 글 일감이에요. 일감은 원하는 분만 해요.</p>
-<div style="background:#F2F6EA;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5E5E61">시작 비용 (공식 판매가)</span><span style="font-size:18px;font-weight:700">루키 99만 원 ~ 레전드프로 449만 원</span></div>
-<p style="margin:0;font-size:14px;line-height:1.6;color:#5E5E61">글 쓰는 일을 집에서 꾸준히 하고 싶은 분</p>
-<a href="/ddbu/" style="margin-top:auto;font-size:15px;font-weight:700">띄부띄부 자세히 보기 →</a></div></div><div style="border:1px solid #DCE3D2;border-radius:20px;padding:12px 12px 26px;display:flex;flex-direction:column;gap:14px;background:#fff">
-<video autoplay muted loop playsinline preload="metadata" poster="/media/p11.webp" aria-hidden="true" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block;background:#DAE7C7"><source src="/media/v33.mp4" type="video/mp4"></video>
-<div style="padding:0 16px;display:flex;flex-direction:column;gap:14px;flex:1">
-<span style="align-self:flex-start;font-size:13px;font-weight:700;color:#08482D;background:#DAE7C7;padding:5px 12px;border-radius:999px">영상</span>
-<h3 style="margin:0;font-size:24px;font-weight:900">릴픽스</h3>
-<p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">대본을 넣으면 장면·나레이션·자막을 자동으로 만드는 AI 영상 도구예요. 영상 일감도 선택해서 할 수 있어요.</p>
-<div style="background:#F2F6EA;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5E5E61">시작 비용 (공식 판매가)</span><span style="font-size:18px;font-weight:700">PRO 298만 원 ~ MASTER PLUS 449만 원</span></div>
-<p style="margin:0;font-size:14px;line-height:1.6;color:#5E5E61">숏폼·영상 편집에 관심 있는 분</p>
-<a href="/reelfix/" style="margin-top:auto;font-size:15px;font-weight:700">릴픽스 자세히 보기 →</a></div></div></div>
-<h3 style="margin:56px 0 16px;font-size:24px;font-weight:800;letter-spacing:-0.5px"><img src="/media/s26.gif" width="44" height="44" alt="" aria-hidden="true" loading="lazy" style="display:inline-block;vertical-align:middle;margin-right:6px">한눈에 비교표</h3>
-<div style="overflow-x:auto;border-radius:18px;border:1px solid #DCE3D2"><table style="width:100%;min-width:680px;border-collapse:collapse"><thead><tr><th scope="col" style="text-align:left;padding:14px 16px;font-size:14px;font-weight:700;background:#08482D;color:#F5F8EF;white-space:nowrap"></th><th scope="col" style="text-align:left;padding:14px 16px;font-size:14px;font-weight:700;background:#08482D;color:#F5F8EF;white-space:nowrap">파이업</th><th scope="col" style="text-align:left;padding:14px 16px;font-size:14px;font-weight:700;background:#08482D;color:#F5F8EF;white-space:nowrap">띄부띄부</th><th scope="col" style="text-align:left;padding:14px 16px;font-size:14px;font-weight:700;background:#08482D;color:#F5F8EF;white-space:nowrap">릴픽스</th></tr></thead><tbody><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">하는 일</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">화장품을 써 보고 블로그·인스타에 알리기</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">AI 원고 도구로 홍보글 쓰기·검수</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">AI로 영상 만들기·편집</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">시작 비용 (공식가)</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">크리에이터 세트 365,000원</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">99만 원 ~ 449만 원</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">298만 원 ~ 449만 원</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">받는 것</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">제품 + 본사 AI 프로그램 2종</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">AI 글쓰기 도구 (패키지별 상이)</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">AI 영상 도구 (패키지별 상이)</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">일하는 방식</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">내 콘텐츠로 제품 알리기</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">글 일감 선택 · 매주 정산</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">영상 일감 선택 · 등급별 단가</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">환불 기준</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">수령일부터 7일 (미개봉)</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">포인트 지급 다음 날부터 7일, 1회 사용 시 불가</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">공식 사이트 미게시 · 결제 전 확인</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">이런 분께</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">가볍게 시작하고 싶은 분</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">글쓰기에 관심 있는 분</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">영상·숏폼에 관심 있는 분</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">맘스크루 혜택</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">블로그 자동 포스팅 프로그램부터</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">통합 패키지 시 전용 홈페이지·사업 확장 지원</td><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">통합 패키지 시 전용 홈페이지·사업 확장 지원</td></tr></tbody></table></div>
-<p style="margin:20px 0 0;font-size:13px;line-height:1.7;color:#5E5E61">* 각 공식 사이트 게시 기준(2026년 12월 확인). 가격과 구성은 본사 사정에 따라 바뀔 수 있어요. 띄부띄부+릴픽스 통합 패키지는 공식가 549만 원(정가 898만 원)이에요.</p></section>
-<section id="why" style="background:#0C2A1E;color:#fff"><div class="pad-m" style="max-width:1180px;margin:0 auto;padding:96px 24px">
-<p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#BFE09A"><img src="/media/s23.gif" width="56" height="56" alt="" aria-hidden="true" loading="lazy" style="display:inline-block;vertical-align:middle;margin-right:6px">왜 맘스크루인가요</p>
-<h2 style="margin:0 0 16px;font-size:38px;font-weight:900;letter-spacing:-1px">상품은 같아요. 달라지는 건 옆에 누가 있느냐예요</h2>
-<p style="margin:0 0 44px;font-size:17px;line-height:1.7;color:#C2D1BC;max-width:680px">본사 교육과 공동체 활동은 그대로 받아요. 맘스크루는 그 위에 마케팅 실행 지원을 더합니다.</p>
-<div style="overflow-x:auto"><div style="min-width:720px;border:1px solid #24503D;border-radius:20px;overflow:hidden">
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#12382A;font-size:14px;font-weight:700;color:#C2D1BC"><div style="padding:16px 22px">이럴 때</div><div style="padding:16px 22px">혼자 시작하면</div><div style="padding:16px 22px;color:#BFE09A">맘스크루와 시작하면</div></div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #24503D;font-size:15px;line-height:1.65"><div style="padding:18px 22px;font-weight:700">무엇을 올릴지 막막할 때</div><div style="padding:18px 22px;color:#A3B5A0">주제와 형식을 혼자 찾아야 해요.</div><div style="padding:18px 22px">콘텐츠 크루가 주제·구성안·예시를 같이 잡아요.</div></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #24503D;font-size:15px;line-height:1.65"><div style="padding:18px 22px;font-weight:700">첫 2주</div><div style="padding:18px 22px;color:#A3B5A0">강의를 보고 순서를 스스로 정해요.</div><div style="padding:18px 22px">14일 온보딩으로 강의, 첫 콘텐츠, 점검을 순서대로 따라가요.</div></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #24503D;font-size:15px;line-height:1.65"><div style="padding:18px 22px;font-weight:700">고객을 모으고 싶을 때</div><div style="padding:18px 22px;color:#A3B5A0">지인과 SNS에 기대게 돼요.</div><div style="padding:18px 22px">랜딩페이지·고객 육성 메시지 같은 마케팅 시스템을 함께 설계해요.</div></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #24503D;font-size:15px;line-height:1.65"><div style="padding:18px 22px;font-weight:700">AI 도구를 쓸 때</div><div style="padding:18px 22px;color:#A3B5A0">기능을 하나씩 익혀야 해요.</div><div style="padding:18px 22px">AI 활용 크루가 글·영상 제작 방법을 알려 드려요.</div></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #24503D;font-size:15px;line-height:1.65"><div style="padding:18px 22px;font-weight:700">막히는 날</div><div style="padding:18px 22px;color:#A3B5A0">혼자 고민하다 멈추기 쉬워요.</div><div style="padding:18px 22px">단톡방에 올리면 크루가 피드백을 드려요.</div></div></div></div></div></section>
-<section id="crew" class="pad-m" style="max-width:1180px;margin:0 auto;padding:96px 24px">
-<p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#08482D"><img src="/media/s21.gif" width="56" height="56" alt="" aria-hidden="true" loading="lazy" style="display:inline-block;vertical-align:middle;margin-right:6px">크루 소개</p>
-<h2 style="margin:0 0 12px;font-size:38px;font-weight:900;letter-spacing:-1px">한 명의 멘토가 아닌, 마케팅 크루</h2>
-<p style="margin:0 0 40px;font-size:17px;line-height:1.7;color:#5E5E61;max-width:680px">역할이 나뉜 크루가 각자 맡은 일을 해요. 막히는 날에도 누구에게 물어야 할지 분명해요.</p>
-<img src="/media/p12.webp" alt="거실 식탁에서 노트북으로 일하는 엄마와 옆에서 블록 놀이를 하는 아이 (AI로 만든 예시 이미지)" width="1344" height="752" loading="lazy" style="width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;border-radius:28px;display:block;margin-bottom:28px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px"><div style="background:#EBF1E1;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px"><img src="/media/s26.gif" width="64" height="64" alt="" aria-hidden="true" loading="lazy" style="display:block"><h3 style="margin:0;font-size:20px;font-weight:700">콘텐츠 크루</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">블로그·인스타 주제와 구성안을 함께 기획해요.</p></div><div style="background:#EBF1E1;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px"><img src="/media/s25.gif" width="64" height="64" alt="" aria-hidden="true" loading="lazy" style="display:block"><h3 style="margin:0;font-size:20px;font-weight:700">광고·퍼널 크루</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">랜딩페이지, 유료광고, 고객 육성 메시지를 설계해요.</p></div><div style="background:#EBF1E1;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px"><img src="/media/s21.gif" width="64" height="64" alt="" aria-hidden="true" loading="lazy" style="display:block"><h3 style="margin:0;font-size:20px;font-weight:700">AI 활용 크루</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">글·영상 제작에 쓰는 AI 프로그램 사용법을 알려 드려요.</p></div><div style="background:#EBF1E1;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px"><img src="/media/s23.gif" width="64" height="64" alt="" aria-hidden="true" loading="lazy" style="display:block"><h3 style="margin:0;font-size:20px;font-weight:700">케어 크루</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">온보딩과 단톡방 피드백으로 매일의 진행을 챙겨요.</p></div></div>
-<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><span style="font-size:14px;font-weight:700;color:#3F443F;margin-right:4px">크루가 챙기는 것</span><span style="font-size:14px;font-weight:500;color:#08482D;border:1px solid #B8CDA0;padding:7px 13px;border-radius:999px">14일 온보딩</span><span style="font-size:14px;font-weight:500;color:#08482D;border:1px solid #B8CDA0;padding:7px 13px;border-radius:999px">단톡방 피드백</span><span style="font-size:14px;font-weight:500;color:#08482D;border:1px solid #B8CDA0;padding:7px 13px;border-radius:999px">단계별 녹화 교육</span><span style="font-size:14px;font-weight:500;color:#08482D;border:1px solid #B8CDA0;padding:7px 13px;border-radius:999px">첫 콘텐츠 점검</span><span style="font-size:14px;font-weight:500;color:#08482D;border:1px solid #B8CDA0;padding:7px 13px;border-radius:999px">맞춤 설계 상담</span></div></section>
-<section id="benefit" style="background:#FFFFFF"><div class="pad-m" style="max-width:980px;margin:0 auto;padding:96px 24px">
-<p style="margin:0 0 12px;font-size:15px;font-weight:700;color:#08482D;text-align:center"><img src="/media/s22.gif" width="56" height="56" alt="" aria-hidden="true" loading="lazy" style="display:inline-block;vertical-align:middle;margin-right:6px">크루 멘티 혜택</p>
-<h2 style="margin:0 0 28px;font-size:38px;font-weight:900;letter-spacing:-1px;text-align:center">가격은 그대로, 지원은 더해서</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px;padding:18px 0;border-top:1px solid #DCE5CF;border-bottom:1px solid #DCE5CF;margin-bottom:36px"><span style="display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08482D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>본사 공식 가격 그대로</span><span style="display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08482D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>가입비·유지비 없음 (파이업 공식)</span><span style="display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08482D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>설명 듣고 결정</span><span style="display:flex;gap:8px;align-items:center;font-size:15px;font-weight:500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08482D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>단계마다 혜택 누적</span></div>
-<div style="overflow-x:auto;border-radius:18px;border:1px solid #DCE3D2"><table style="width:100%;min-width:680px;border-collapse:collapse"><thead><tr><th scope="col" style="text-align:left;padding:14px 16px;font-size:14px;font-weight:700;background:#08482D;color:#F5F8EF;white-space:nowrap">구매 단계</th><th scope="col" style="text-align:left;padding:14px 16px;font-size:14px;font-weight:700;background:#08482D;color:#F5F8EF;white-space:nowrap">맘스크루 멘티 혜택</th></tr></thead><tbody><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">설명회 참여자 전원</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">인스타그램 카드뉴스 자동 발행기 (설명회 마지막에 제공)</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">파이업 베이직 1세트</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">블로그 자동 포스팅 프로그램</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">스타터 (누적 3세트)</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">스타터 등급용 홈페이지 · 건강검진 할인권 1장</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">아마추어 10세트</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">본인 멘토 소개용 홈페이지 · 쇼츠 영상 생성 프로그램 · 맘스크루 AI 프로그램 12개월 · 건강검진 할인권 3장</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">라이징 30세트</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">마케팅 퍼널 복제 세팅(맘스크루 기준 산정 가치 6,000만 원) · 자동 메시지 시스템(1,000만 원 상당) + 1년 발송비 지원 · AI 프로그램 12개월 · 건강검진 할인권 10장</td></tr><tr><th scope="row" style="text-align:left;padding:14px 16px;font-size:15px;font-weight:700;background:#F2F6EA;border-top:1px solid #DCE3D2;white-space:nowrap">띄부띄부 + 릴픽스 통합 패키지</th><td style="padding:14px 16px;font-size:15px;line-height:1.6;border-top:1px solid #DCE3D2;background:#fff">띄부띄부·릴픽스 전용 홈페이지 · 마케팅 크루 사업 확장 지원 · AI 프로그램 평생 이용 · 건강검진 할인권 10장</td></tr></tbody></table></div>
-<div style="margin-top:36px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.7;color:#5E5E61">
-<p style="margin:0">* 위 단계는 아래 단계 혜택을 모두 포함해요. 크루 멘티 혜택은 맘스크루가 별도로 드리는 것으로, 파이업 본사 혜택과 달라요.</p>
-<p style="margin:0">* 건강검진 할인권: 전국 33개 대학병원 관련 검진 할인권, 장당 50만 원 상당 안내, 양도 가능. 단계별 기준 장수만 드리며 합산하지 않아요. 세부 조건은 할인권 이용 안내를 따라요.</p>
-<p style="margin:0">* AI 프로그램 기간(12개월·평생)은 맘스크루 프로그램 기준이며 본사 AI 프로그램 2종과 별개예요.</p>
-<p style="margin:0">* 10·30세트는 구매한 제품을 모두 홍보 콘텐츠로 인증해야 실적으로 인정되고, 1회 100만 원 이상 구매 시 사용 목적 소명이 필요해요. 산정 가치는 맘스크루 기준이며 광고 집행비는 본인 부담이에요.</p></div></div></section>
-<section id="start" class="pad-m" style="max-width:1180px;margin:0 auto;padding:96px 24px">
-<h2 style="margin:0 0 12px;font-size:38px;font-weight:900;letter-spacing:-1px"><img src="/media/s24.gif" width="64" height="64" alt="" aria-hidden="true" loading="lazy" style="display:inline-block;vertical-align:middle;margin-right:6px">시작은 이렇게 해요</h2>
-<p style="margin:0 0 40px;font-size:17px;color:#5E5E61">듣고, 묻고, 작게 시작하고, 크루와 익혀요.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px"><div style="border:1px solid #DCE3D2;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:#DAE7C7;color:#08482D;font-weight:900;display:flex;align-items:center;justify-content:center">1</span><h3 style="margin:0;font-size:19px;font-weight:700">무료 설명회</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">세 상품의 구조와 크루가 무엇을 돕는지 먼저 들어요.</p></div><div style="border:1px solid #DCE3D2;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:#DAE7C7;color:#08482D;font-weight:900;display:flex;align-items:center;justify-content:center">2</span><h3 style="margin:0;font-size:19px;font-weight:700">1:1 상담</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">하루 일정, 예산, 관심 분야에 맞는 시작점을 함께 정해요.</p></div><div style="border:1px solid #DCE3D2;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:#DAE7C7;color:#08482D;font-weight:900;display:flex;align-items:center;justify-content:center">3</span><h3 style="margin:0;font-size:19px;font-weight:700">작게 시작</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">파이업 베이직처럼 부담이 적은 단계부터 시작할 수 있어요.</p></div><div style="border:1px solid #DCE3D2;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px"><span style="width:40px;height:40px;border-radius:50%;background:#DAE7C7;color:#08482D;font-weight:900;display:flex;align-items:center;justify-content:center">4</span><h3 style="margin:0;font-size:19px;font-weight:700">14일 온보딩</h3><p style="margin:0;font-size:15px;line-height:1.7;color:#3F443F">강의, 첫 콘텐츠, 첫 주 점검까지 크루와 순서대로 해요.</p></div></div></section>
-<section id="faq" style="background:#EBF1E1"><div class="pad-m" style="max-width:1180px;margin:0 auto;padding:96px 24px">
-<h2 style="margin:0 0 12px;font-size:38px;font-weight:900;letter-spacing:-1px;text-align:center"><img src="/media/s25.gif" width="64" height="64" alt="" aria-hidden="true" loading="lazy" style="display:inline-block;vertical-align:middle;margin-right:6px">결정 전에 많이 묻는 질문</h2>
-<p style="margin:0 0 44px;font-size:17px;color:#5E5E61;text-align:center">클릭하지 않아도 다 보이게 펼쳐 두었어요.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 48px"><div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:19px;font-weight:700;line-height:1.45">맘스크루와 시작하면 가격이 달라지나요?</h3><p style="margin:0;font-size:15px;line-height:1.75;color:#3F443F">아니요. 파이업·띄부띄부·릴픽스 모두 본사 공식 가격 그대로예요. 맘스크루와의 차이는 가격이 아니라 크루 지원과 멘티 혜택이에요.</p></div><div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:19px;font-weight:700;line-height:1.45">세 가지 중 무엇부터 해야 하나요?</h3><p style="margin:0;font-size:15px;line-height:1.75;color:#3F443F">정답은 없어요. 비용 부담을 낮추고 싶다면 파이업 베이직(365,000원)이, 글이나 영상 일을 원한다면 띄부띄부·릴픽스가 맞을 수 있어요. 상담에서 일정과 예산을 보고 함께 정해요.</p></div><div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:19px;font-weight:700;line-height:1.45">아이가 어려도 할 수 있나요?</h3><p style="margin:0;font-size:15px;line-height:1.75;color:#3F443F">짧게 나눠서 할 수 있도록 하루 30분 루틴 예시를 드려요. 다만 꾸준한 활동이 필요하니 상담에서 내 일정에 맞는지 먼저 확인해 보세요.</p></div><div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:19px;font-weight:700;line-height:1.45">꼭 수익이 나나요?</h3><p style="margin:0;font-size:15px;line-height:1.75;color:#3F443F">아니요, 보장되지 않아요. 파이업은 매출이 없는 날 장려금이 없고, 띄부띄부·릴픽스 일감과 단가도 본사 사정에 따라 바뀔 수 있어요.</p></div><div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:19px;font-weight:700;line-height:1.45">이미 다른 링크로 파이업에 가입했어요.</h3><p style="margin:0;font-size:15px;line-height:1.75;color:#3F443F">파이업은 처음 가입한 링크 기준으로 소개 관계가 정해지고 바뀌지 않아요(본사 공식). 맘스크루 크루 지원을 받을 수 있는 범위는 상담에서 확인해 주세요.</p></div><div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:19px;font-weight:700;line-height:1.45">환불은 어떻게 되나요?</h3><p style="margin:0;font-size:15px;line-height:1.75;color:#3F443F">파이업은 수령일부터 7일 이내 단순 변심 환불이 가능해요(개봉·사용 시 불가). 띄부띄부는 포인트 지급 다음 날부터 7일 이내, 프로그램을 1회라도 쓰면 환불이 안 돼요. 릴픽스는 상담 시 본사 기준을 안내해 드려요.</p></div><div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:19px;font-weight:700;line-height:1.45">판매나 SNS 경험이 없어도 되나요?</h3><p style="margin:0;font-size:15px;line-height:1.75;color:#3F443F">첫 2주 온보딩에서 강의와 첫 콘텐츠 만들기를 순서대로 진행해요. 콘텐츠 주제와 구성은 크루가 함께 잡아 드려요.</p></div><div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font-size:19px;font-weight:700;line-height:1.45">맘스크루 혜택은 본사 혜택인가요?</h3><p style="margin:0;font-size:15px;line-height:1.75;color:#3F443F">아니요. 블로그 자동 포스팅 프로그램, 홈페이지, 건강검진 할인권 같은 멘티 혜택은 맘스크루가 별도로 드리는 혜택이에요.</p></div></div></div></section>
-<section id="apply" style="background:#08482D;color:#fff"><div class="pad-m" style="max-width:980px;margin:0 auto;padding:88px 24px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center">
-<h2 style="margin:0;font-size:40px;font-weight:900;letter-spacing:-1px">어차피 시작한다면, 혼자 말고 크루와</h2>
-<p style="margin:0;font-size:17px;line-height:1.7;color:#D7E6CB">무료 설명회에서 세 상품의 구조와 크루 지원 방식을 먼저 들어 보세요. 듣고 결정해도 늦지 않아요.</p>
-<a href="#apply" style="margin-top:8px;background:#fff;color:#08482D;text-decoration:none;font-weight:900;font-size:18px;padding:0 34px;border-radius:999px;min-height:56px;display:inline-flex;align-items:center">무료 설명회 신청하기</a></div></section>
-</main>
-<footer style="background:#0C2A1E;color:#C2D1BC"><div style="max-width:1180px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;font-size:13px;line-height:1.75">
-<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:18px;font-weight:900;color:#fff">맘스크루</p>
-<p style="margin:0">맘스크루는 파이업·띄부띄부·릴픽스 크리에이터 활동을 돕는 멘토 브랜드입니다.</p><p style="margin:0">운영: 라이브퍼널</p>
-<p style="margin:0">수익은 활동량과 판매 상황에 따라 달라지며 보장되지 않습니다. 화장품은 질병의 예방·치료를 위한 제품이 아닙니다.</p><p style="margin:0">사이트의 인물·장면 사진과 이모티콘은 AI로 만든 예시 이미지이며, 실제 멘티가 아닙니다.</p></div>
-<nav aria-label="가이드" style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:700;color:#fff">가이드</span><a href="/pieup/" style="color:#C2D1BC">파이업 가이드</a><a href="/ddbu/" style="color:#C2D1BC">띄부띄부 가이드</a><a href="/reelfix/" style="color:#C2D1BC">릴픽스 가이드</a><a href="/guide/mom-sidejob/" style="color:#C2D1BC">육아맘·주부 부업 가이드</a></nav></div></footer>
-<div class="mbar"><span style="font-size:12px;font-weight:700;color:#08482D;border:1px solid #8DB07A;border-radius:999px;padding:4px 12px">듣고 결정해도 늦지 않아요</span>
-<a href="/#apply" style="width:100%;min-height:52px;background:#FEE500;color:#191919;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#191919"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-1 3.6 4.1-2.7c.6.1 1.1.1 1.7.1 5 0 9-3.1 9-7s-4-7-9-7z"/></svg>카카오로 무료 설명회 신청</a></div>
+<a class="scrollhint" href="#slogan" aria-label="아래로 스크롤"><svg width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M21 5H2M6 1L2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SCROLL</a></section><section style="padding:0 0 40px"><div class="wrap"><div class="chips rv" style="justify-content:center"><span style="border:0;color:#BEEB8C;font-weight:800">이런 분들이 크루와 시작해요</span><span>아이 키우는 엄마</span><span>전업주부</span><span>경력 단절 후 다시 시작</span><span>첫 부업</span><span>하루 30분부터</span><span>집에서 하는 일</span></div></div></section><section class="slogan" id="slogan" aria-labelledby="slo-t"><div class="wrap"><p class="lab rv">Slogan</p><h2 class="big rv" id="slo-t">육아도 부업도<br>혼자 말고,<br>크루와 함께<br>시작하세요</h2></div></section><div id="services"><section class="intro" aria-labelledby="svc-t" style="min-height:min(70vh,640px)"><p class="lab vlab">Services</p><div class="wrap"><h2 class="big rv" id="svc-t">파이업·띄부띄부·릴픽스,<br><em>이것만</em> 먼저 확인하세요</h2><p class="mut rv" style="margin:28px 0 0;font-size:clamp(18px,1.8vw,22px);line-height:1.7;max-width:760px">세 상품 모두 같은 본사(주식회사 제이비엠파트너스)가 운영해요. 무엇을 하는 일인지, 시작 비용이 얼마인지 공식 기준으로 정리했어요.</p></div></section>
+<div class="pill"><div class="p" role="navigation" aria-label="상품 바로가기"><a href="#svc-pieup">파이업</a><a href="#svc-ddbu">띄부띄부</a><a href="#svc-reelfix">릴픽스</a></div></div>
+<section class="svc " id="svc-pieup" aria-labelledby="svc-pieup-t"><div class="wrap">
+<p class="nm rv" aria-hidden="true">PIEUP</p>
+<div class="grid"><video class="rv" autoplay muted loop playsinline preload="metadata" poster="/media/p04.webp" aria-label="파이업 작업 장면 (AI로 만든 예시 영상)"><source src="/media/v31.mp4" type="video/mp4"></video>
+<div class="rv"><p class="lab">제품 + 홍보</p><h3 id="svc-pieup-t" style="margin:10px 0 0;font-size:clamp(34px,4vw,52px);font-weight:900;letter-spacing:-.02em">파이업</h3>
+<p class="what">룰루뷰 화장품을 써 보고 블로그·인스타에 알리는 크리에이터 활동이에요. 판매·결제·배송은 본사가 직접 해요.</p><dl style="margin:0"><div class="stat"><dt>시작 비용 (공식가)</dt><dd>크리에이터 세트 365,000원</dd></div><div class="stat"><dt>받는 것</dt><dd>제품 + 본사 AI 프로그램 2종</dd></div><div class="stat"><dt>환불 기준</dt><dd>수령일부터 7일 (미개봉)</dd></div></dl>
+<p class="mut" style="margin:22px 0 0;font-size:17px;line-height:1.6">이런 분께 · 비용 부담을 낮춰 가볍게 시작하고 싶은 분</p>
+<a class="go" href="/pieup/">파이업 가이드 자세히 보기 <span aria-hidden="true">→</span></a></div></div>
+</div></section><section class="svc light" id="svc-ddbu" aria-labelledby="svc-ddbu-t"><div class="wrap">
+<p class="nm rv" aria-hidden="true">DDBU</p>
+<div class="grid"><video class="rv" autoplay muted loop playsinline preload="metadata" poster="/media/p10.webp" aria-label="띄부띄부 작업 장면 (AI로 만든 예시 영상)"><source src="/media/v32.mp4" type="video/mp4"></video>
+<div class="rv"><p class="lab">글쓰기</p><h3 id="svc-ddbu-t" style="margin:10px 0 0;font-size:clamp(34px,4vw,52px);font-weight:900;letter-spacing:-.02em">띄부띄부</h3>
+<p class="what">AI 원고 도구로 광고주가 의뢰한 홍보글을 쓰거나 검수하는 글 일감이에요. 일감은 원하는 분만 해요.</p><dl style="margin:0"><div class="stat"><dt>시작 비용 (공식가)</dt><dd>99만 원 ~ 449만 원</dd></div><div class="stat"><dt>일하는 방식</dt><dd>글 일감 선택 · 매주 정산</dd></div><div class="stat"><dt>환불 기준</dt><dd>포인트 지급 다음 날부터 7일 (1회 사용 시 불가)</dd></div></dl>
+<p class="mut" style="margin:22px 0 0;font-size:17px;line-height:1.6">이런 분께 · 글 쓰는 일을 집에서 꾸준히 하고 싶은 분</p>
+<a class="go" href="/ddbu/">띄부띄부 가이드 자세히 보기 <span aria-hidden="true">→</span></a></div></div>
+</div></section><section class="svc " id="svc-reelfix" aria-labelledby="svc-reelfix-t"><div class="wrap">
+<p class="nm rv" aria-hidden="true">REELFIX</p>
+<div class="grid"><video class="rv" autoplay muted loop playsinline preload="metadata" poster="/media/p11.webp" aria-label="릴픽스 작업 장면 (AI로 만든 예시 영상)"><source src="/media/v33.mp4" type="video/mp4"></video>
+<div class="rv"><p class="lab">영상</p><h3 id="svc-reelfix-t" style="margin:10px 0 0;font-size:clamp(34px,4vw,52px);font-weight:900;letter-spacing:-.02em">릴픽스</h3>
+<p class="what">대본을 넣으면 장면·나레이션·자막을 자동으로 만드는 AI 영상 도구예요. 영상 일감도 선택해서 할 수 있어요.</p><dl style="margin:0"><div class="stat"><dt>시작 비용 (공식가)</dt><dd>298만 원 ~ 449만 원</dd></div><div class="stat"><dt>일하는 방식</dt><dd>영상 일감 선택 · 등급별 단가</dd></div><div class="stat"><dt>환불 기준</dt><dd>공식 사이트 미게시 · 결제 전 확인</dd></div></dl>
+<p class="mut" style="margin:22px 0 0;font-size:17px;line-height:1.6">이런 분께 · 숏폼·영상 편집에 관심 있는 분</p>
+<a class="go" href="/reelfix/">릴픽스 가이드 자세히 보기 <span aria-hidden="true">→</span></a></div></div>
+</div></section>
+<section style="padding:120px 0"><div class="wrap"><p class="lab rv">Compare</p><h3 class="rv" style="margin:14px 0 40px;font-size:clamp(30px,3.6vw,46px);font-weight:900;letter-spacing:-.02em">한눈에 비교표</h3><div class="tb rv"><table><thead><tr><th scope="col"></th><th scope="col">파이업</th><th scope="col">띄부띄부</th><th scope="col">릴픽스</th></tr></thead><tbody><tr><th scope="row">하는 일</th><td>화장품을 써 보고 블로그·인스타에 알리기</td><td>AI 원고 도구로 홍보글 쓰기·검수</td><td>AI로 영상 만들기·편집</td></tr><tr><th scope="row">시작 비용 (공식가)</th><td>크리에이터 세트 365,000원</td><td>99만 원 ~ 449만 원</td><td>298만 원 ~ 449만 원</td></tr><tr><th scope="row">받는 것</th><td>제품 + 본사 AI 프로그램 2종</td><td>AI 글쓰기 도구 (패키지별 상이)</td><td>AI 영상 도구 (패키지별 상이)</td></tr><tr><th scope="row">일하는 방식</th><td>내 콘텐츠로 제품 알리기</td><td>글 일감 선택 · 매주 정산</td><td>영상 일감 선택 · 등급별 단가</td></tr><tr><th scope="row">환불 기준</th><td>수령일부터 7일 (미개봉)</td><td>포인트 지급 다음 날부터 7일, 1회 사용 시 불가</td><td>공식 사이트 미게시 · 결제 전 확인</td></tr><tr><th scope="row">이런 분께</th><td>가볍게 시작하고 싶은 분</td><td>글쓰기에 관심 있는 분</td><td>영상·숏폼에 관심 있는 분</td></tr><tr><th scope="row">맘스크루 혜택</th><td>블로그 자동 포스팅 프로그램부터</td><td>통합 패키지 시 전용 홈페이지·사업 확장 지원</td><td>통합 패키지 시 전용 홈페이지·사업 확장 지원</td></tr></tbody></table></div>
+<p class="fn" style="margin-top:22px">*2026년 12월 각 공식 사이트 게시 기준. 가격과 구성은 본사 사정에 따라 바뀔 수 있어요. 띄부띄부+릴픽스 통합 패키지는 공식가 549만 원(정가 898만 원)이에요.</p></div></section></div><section class="intro" aria-labelledby="crew-t"><p class="lab vlab">Crew Value</p><div class="wrap"><h2 class="big rv" id="crew-t">맘스크루는<br>이렇게 <em>함께</em>합니다</h2></div></section>
+<section><div class="wrap vals"><nav class="vnav" aria-label="크루 가치"><a href="#v1">한 명의 멘토가 아닌, 크루가 함께해요</a><a href="#v2">무엇을 올릴지, 같이 정해요</a><a href="#v3">고객이 찾아오는 길을 설계해요</a><a href="#v4">AI로 만드는 시간을 줄여요</a><a href="#v5">막히는 날, 혼자 두지 않아요</a><a href="#v6">공식 가격 그대로, 듣고 결정해요</a></nav><div><article class="val rv" id="v1"><h3 class="t"><img src="/media/s21.gif" width="80" height="80" alt="" aria-hidden="true" loading="lazy">한 명의 멘토가 아닌, 크루가 함께해요</h3><p>같은 상품, 같은 가격이어도 누구와 시작하느냐에 따라 첫 한 달이 달라져요. 맘스크루는 역할이 나뉜 마케팅 크루가 콘텐츠부터 홍보까지 함께해요.</p><img class="ph" src="/media/p12.webp" alt="식탁에서 노트북으로 일하는 엄마와 블록 놀이 하는 아이 (AI로 만든 예시 이미지)" loading="lazy" width="720" height="432"></article><article class="val rv" id="v2"><h3 class="t"><img src="/media/s26.gif" width="80" height="80" alt="" aria-hidden="true" loading="lazy">무엇을 올릴지, 같이 정해요</h3><p>콘텐츠 크루가 블로그·인스타 주제와 구성안, 예시를 함께 잡아요. 빈 화면 앞에서 혼자 고민하는 시간을 줄여요.</p><img class="ph" src="/media/p08.webp" alt="카페 테이블에서 노트에 콘텐츠 계획을 적는 여성 (AI로 만든 예시 이미지)" loading="lazy" width="720" height="432"></article><article class="val rv" id="v3"><h3 class="t"><img src="/media/s25.gif" width="80" height="80" alt="" aria-hidden="true" loading="lazy">고객이 찾아오는 길을 설계해요</h3><p>광고·퍼널 크루가 랜딩페이지, 유료광고, 고객 육성 메시지 같은 마케팅 시스템을 함께 설계해요. 지인에게만 기대지 않도록요.</p><img class="ph" src="/media/p02.webp" alt="링라이트 앞에서 스마트폰으로 제품을 촬영하는 손 (AI로 만든 예시 이미지)" loading="lazy" width="720" height="432"></article><article class="val rv" id="v4"><h3 class="t"><img src="/media/s24.gif" width="80" height="80" alt="" aria-hidden="true" loading="lazy">AI로 만드는 시간을 줄여요</h3><p>AI 활용 크루가 글·영상 제작에 쓰는 AI 프로그램 사용법을 알려 드려요. 아이 낮잠 시간에도 끝낼 수 있는 분량으로 나눠요.</p><img class="ph" src="/media/p06.webp" alt="책상 위 노트북에 AI로 쓴 원고가 열려 있는 장면 (AI로 만든 예시 이미지)" loading="lazy" width="720" height="432"></article><article class="val rv" id="v5"><h3 class="t"><img src="/media/s23.gif" width="80" height="80" alt="" aria-hidden="true" loading="lazy">막히는 날, 혼자 두지 않아요</h3><p>케어 크루가 단톡방 피드백으로 매일의 진행을 챙겨요. 육퇴 후 올린 콘텐츠에도 다음 할 일을 짚어 드려요.</p><img class="ph" src="/media/p07.webp" alt="밤에 소파에서 스마트폰으로 피드백을 확인하며 웃는 여성 (AI로 만든 예시 이미지)" loading="lazy" width="720" height="432"></article><article class="val rv" id="v6"><h3 class="t"><img src="/media/s22.gif" width="80" height="80" alt="" aria-hidden="true" loading="lazy">공식 가격 그대로, 듣고 결정해요</h3><p>파이업·띄부띄부·릴픽스 모두 본사 공식 가격 그대로예요. 무료 설명회에서 구조를 먼저 듣고, 상담 후에 결정하면 돼요.</p><img class="ph" src="/media/p01.webp" alt="아이가 소파에서 자는 동안 노트북으로 설명을 듣는 엄마 (AI로 만든 예시 이미지)" loading="lazy" width="720" height="432"></article><div class="chips rv" aria-label="크루가 챙기는 것"><span>단톡방 피드백</span><span>단계별 녹화 교육</span><span>첫 콘텐츠 점검</span><span>맞춤 설계 상담</span></div></div></div></section><section class="intro" aria-labelledby="why-t" style="min-height:min(66vh,600px)"><p class="lab vlab">Why Crew</p><div class="wrap"><h2 class="big rv" id="why-t">상품은 같아요.<br>달라지는 건 <em>옆에 누가</em> 있느냐예요</h2></div></section>
+<section style="padding:0 0 140px"><div class="wrap"><div class="tb rv"><table><thead><tr><th scope="col">이럴 때</th><th scope="col">혼자 시작하면</th><th scope="col">맘스크루와 시작하면</th></tr></thead><tbody><tr><th scope="row">무엇을 올릴지 막막할 때</th><td>주제와 형식을 혼자 찾아야 해요.</td><td class=hl>콘텐츠 크루가 주제·구성안·예시를 같이 잡아요.</td></tr><tr><th scope="row">처음 시작할 때</th><td>강의를 보고 순서를 스스로 정해요.</td><td class=hl>단계별 녹화 교육과 첫 콘텐츠 점검으로 순서대로 따라가요.</td></tr><tr><th scope="row">고객을 모으고 싶을 때</th><td>지인과 SNS에 기대게 돼요.</td><td class=hl>랜딩페이지·고객 육성 메시지 같은 마케팅 시스템을 함께 설계해요.</td></tr><tr><th scope="row">AI 도구를 쓸 때</th><td>기능을 하나씩 익혀야 해요.</td><td class=hl>AI 활용 크루가 글·영상 제작 방법을 알려 드려요.</td></tr><tr><th scope="row">막히는 날</th><td>혼자 고민하다 멈추기 쉬워요.</td><td class=hl>단톡방에 올리면 크루가 피드백을 드려요.</td></tr></tbody></table></div><p class="fn" style="margin-top:22px">본사 교육과 공동체 활동은 그대로 받아요. 맘스크루는 그 위에 마케팅 실행 지원을 더합니다.</p></div></section><section class="intro" aria-labelledby="ben-t" style="min-height:min(66vh,600px)"><p class="lab vlab">Benefit</p><div class="wrap"><h2 class="big rv" id="ben-t">가격은 그대로,<br><em>지원은 더해서</em></h2><div class="chips rv" style="margin-top:36px"><span>본사 공식 가격 그대로</span><span>가입비·유지비 없음 (파이업 공식)</span><span>설명 듣고 결정</span><span>단계마다 혜택 누적</span></div></div></section>
+<section style="padding:0 0 140px"><div class="wrap"><div class="tl"><div class="row"><p class="yr" style="margin:0">설명회 참여자 전원<small>전원 제공</small></p><span class="ln" aria-hidden="true"></span><ul><li>인스타그램 카드뉴스 자동 발행기 (설명회 마지막에 제공)</li></ul></div><div class="row"><p class="yr" style="margin:0">파이업 베이직 1세트<small>시작 단계</small></p><span class="ln" aria-hidden="true"></span><ul><li>블로그 자동 포스팅 프로그램</li></ul></div><div class="row"><p class="yr" style="margin:0">스타터 (누적 3세트)<small>누적 3세트</small></p><span class="ln" aria-hidden="true"></span><ul><li>스타터 등급용 홈페이지</li><li>건강검진 할인권 1장</li></ul></div><div class="row"><p class="yr" style="margin:0">아마추어 10세트<small>누적 10세트</small></p><span class="ln" aria-hidden="true"></span><ul><li>본인 멘토 소개용 홈페이지</li><li>쇼츠 영상 생성 프로그램</li><li>맘스크루 AI 프로그램 12개월</li><li>건강검진 할인권 3장</li></ul></div><div class="row"><p class="yr" style="margin:0">라이징 30세트<small>누적 30세트</small></p><span class="ln" aria-hidden="true"></span><ul><li>마케팅 퍼널 복제 세팅(맘스크루 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템(1,000만 원 상당) + 1년 발송비 지원</li><li>AI 프로그램 12개월</li><li>건강검진 할인권 10장</li></ul></div><div class="row"><p class="yr" style="margin:0">띄부띄부 + 릴픽스 통합 패키지<small>통합 패키지</small></p><span class="ln" aria-hidden="true"></span><ul><li>띄부띄부·릴픽스 전용 홈페이지</li><li>마케팅 크루 사업 확장 지원</li><li>AI 프로그램 평생 이용</li><li>건강검진 할인권 10장</li></ul></div></div><div style="display:flex;flex-direction:column;gap:6px;margin-top:12px"><p class="fn">* 위 단계는 아래 단계 혜택을 모두 포함해요. 크루 멘티 혜택은 맘스크루가 별도로 드리는 것으로, 파이업 본사 혜택과 달라요.</p>
+<p class="fn">* 건강검진 할인권: 전국 33개 대학병원 관련 검진 할인권, 장당 50만 원 상당 안내, 양도 가능. 단계별 기준 장수만 드리며 합산하지 않아요. 세부 조건은 할인권 이용 안내를 따라요.</p>
+<p class="fn">* AI 프로그램 기간(12개월·평생)은 맘스크루 프로그램 기준이며 본사 AI 프로그램 2종과 별개예요.</p>
+<p class="fn">* 10·30세트는 구매한 제품을 모두 홍보 콘텐츠로 인증해야 실적으로 인정되고, 1회 100만 원 이상 구매 시 사용 목적 소명이 필요해요. 산정 가치는 맘스크루 기준이며 광고 집행비는 본인 부담이에요.</p></div></div></section><section style="padding:140px 0" aria-labelledby="how-t"><div class="wrap"><p class="lab rv">How to Start</p><h2 class="rv" id="how-t" style="margin:14px 0 64px;font-size:clamp(34px,4.4vw,56px);font-weight:900;letter-spacing:-.02em">시작은 이렇게 해요</h2><div class="steps"><div class="rv"><div class="n" aria-hidden="true">01</div><h3>무료 설명회</h3><p>세 상품의 구조와 크루가 무엇을 돕는지 먼저 들어요.</p></div><div class="rv"><div class="n" aria-hidden="true">02</div><h3>1:1 상담</h3><p>하루 일정, 예산, 관심 분야에 맞는 시작점을 함께 정해요.</p></div><div class="rv"><div class="n" aria-hidden="true">03</div><h3>작게 시작</h3><p>파이업 베이직처럼 부담이 적은 단계부터 시작할 수 있어요.</p></div><div class="rv"><div class="n" aria-hidden="true">04</div><h3>크루와 첫 콘텐츠</h3><p>녹화 교육을 보고 첫 콘텐츠를 올리면 크루가 함께 점검해요.</p></div></div></div></section><section style="padding:140px 0" aria-labelledby="faq-t"><div class="wrap"><p class="lab rv">FAQ</p><h2 class="rv" id="faq-t" style="margin:14px 0 64px;font-size:clamp(34px,4.4vw,56px);font-weight:900;letter-spacing:-.02em">결정 전에 많이 묻는 질문</h2><div class="faq"><div class="rv"><h3>맘스크루와 시작하면 가격이 달라지나요?</h3><p>아니요. 파이업·띄부띄부·릴픽스 모두 본사 공식 가격 그대로예요. 맘스크루와의 차이는 가격이 아니라 크루 지원과 멘티 혜택이에요.</p></div><div class="rv"><h3>세 가지 중 무엇부터 해야 하나요?</h3><p>정답은 없어요. 비용 부담을 낮추고 싶다면 파이업 베이직(365,000원)이, 글이나 영상 일을 원한다면 띄부띄부·릴픽스가 맞을 수 있어요. 상담에서 일정과 예산을 보고 함께 정해요.</p></div><div class="rv"><h3>아이가 어려도 할 수 있나요?</h3><p>짧게 나눠서 할 수 있도록 하루 30분 루틴 예시를 드려요. 다만 꾸준한 활동이 필요하니 상담에서 내 일정에 맞는지 먼저 확인해 보세요.</p></div><div class="rv"><h3>꼭 수익이 나나요?</h3><p>아니요, 보장되지 않아요. 파이업은 매출이 없는 날 장려금이 없고, 띄부띄부·릴픽스 일감과 단가도 본사 사정에 따라 바뀔 수 있어요.</p></div><div class="rv"><h3>이미 다른 링크로 파이업에 가입했어요.</h3><p>파이업은 처음 가입한 링크 기준으로 소개 관계가 정해지고 바뀌지 않아요(본사 공식). 맘스크루 크루 지원을 받을 수 있는 범위는 상담에서 확인해 주세요.</p></div><div class="rv"><h3>환불은 어떻게 되나요?</h3><p>파이업은 수령일부터 7일 이내 단순 변심 환불이 가능해요(개봉·사용 시 불가). 띄부띄부는 포인트 지급 다음 날부터 7일 이내, 프로그램을 1회라도 쓰면 환불이 안 돼요. 릴픽스는 상담 시 본사 기준을 안내해 드려요.</p></div><div class="rv"><h3>판매나 SNS 경험이 없어도 되나요?</h3><p>녹화 교육을 보고 첫 콘텐츠를 만드는 순서대로 진행해요. 콘텐츠 주제와 구성은 크루가 함께 잡아 드려요.</p></div><div class="rv"><h3>맘스크루 혜택은 본사 혜택인가요?</h3><p>아니요. 블로그 자동 포스팅 프로그램, 홈페이지, 건강검진 할인권 같은 멘티 혜택은 맘스크루가 별도로 드리는 혜택이에요.</p></div></div></div></section><section class="endcta" aria-labelledby="end-t"><div class="wrap"><p class="lab rv" style="margin-bottom:24px">Join the Crew</p><h2 class="big rv" id="end-t">어차피 시작한다면,<br><em>맘스크루</em>와 함께.</h2>
+<p class="sub rv">무료 설명회에서 세 상품의 구조와 크루 지원 방식을 먼저 들어 보세요. 듣고 결정해도 늦지 않아요.</p><div class="rv"><button type="button" class="kakao-normal-btn kakao-cta lg" disabled><svg class="kicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg><span class="kakao-btn-text">카톡으로 신청하기</span></button></div>
+<p class="fn rv" style="margin-top:18px">본사 공식 가격 그대로 · 수익은 보장되지 않습니다</p></div></section></main><footer><div class="wrap">
+<p class="co">맘스크루</p>
+<p style="margin:0">맘스크루는 파이업·띄부띄부·릴픽스 크리에이터 활동을 돕는 육아맘·주부 멘토 브랜드입니다. 운영: 라이브퍼널</p>
+<nav aria-label="사이트 메뉴"><a href="/">홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/benefit/">멘티 혜택</a><a href="/guide/mom-sidejob/">부업 가이드</a></nav>
+<p style="margin:0">파이업·띄부띄부·릴픽스의 판매·결제·환불은 각 본사(주식회사 제이비엠파트너스) 기준을 따릅니다. 가격·조건은 본사 사정에 따라 바뀔 수 있습니다.</p>
+<p style="margin:0">수익은 활동량과 판매 상황에 따라 달라지며 보장되지 않습니다. 화장품은 질병의 예방·치료를 위한 제품이 아닙니다.</p>
+<p style="margin:0">사이트의 인물·장면 사진, 영상, 이모티콘은 AI로 만든 예시 이미지이며 실제 멘티가 아닙니다.</p>
+<p style="margin:18px 0 0;color:#6E776E">© 맘스크루. All rights reserved.</p>
+</div></footer>
+<!-- ══ 폰트: Pretendard (신청 버튼 전용 / 랜딩 본문 폰트에는 영향 없음) ══ -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+<style>
+  /* ---- 신청 버튼 폰트 ---- */
+  .kakao-cta,#kakaoFixedBtn{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif !important;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---- 카카오 버튼 ---- */
+  .kakao-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    background:#FEE500;color:#191919;font-weight:700;font-size:19px;
+    padding:20px 36px;border-radius:14px;border:none;cursor:pointer;
+    letter-spacing:-.02em;
+    transition:transform .2s,box-shadow .3s,background .2s;
+    box-shadow:0 10px 30px -8px rgba(254,229,0,.45);
+  }
+  .kakao-cta:hover:not(:disabled){transform:translateY(-2px);background:#FFE812;box-shadow:0 16px 40px -8px rgba(254,229,0,.6)}
+  .kakao-cta .kicon{width:22px;height:22px;flex-shrink:0}
+  .kakao-cta.lg{font-size:20px;padding:22px 38px}
+  .kakao-cta.full{width:100%;max-width:420px}
+  .kakao-cta-wrap{display:flex;justify-content:center;width:100%}
+  @keyframes textBlink{0%,100%{opacity:1}50%{opacity:.3}}
+  .kakao-normal-btn:not(:disabled) .kakao-btn-text{animation:textBlink 1.5s ease-in-out infinite}
+  .kakao-normal-btn:hover .kakao-btn-text{animation:none !important}
+  #kakaoFixedBtn:not(:disabled) #kakaoFixedBtnText{animation:textBlink 1.5s ease-in-out infinite}
+  #kakaoFixedBtn:hover #kakaoFixedBtnText{animation:none !important}
+
+  /* ---- 하단 고정 버튼 ---- */
+  #kakaoFixedWrapper{
+    position:fixed;bottom:0;left:0;right:0;width:100%;padding:20px;
+    /* 밝은 배경 랜딩용 (기본) */
+    background:linear-gradient(to top,rgba(10,10,10,.96) 0%,rgba(10,10,10,.88) 70%,rgba(10,10,10,0) 100%);
+    /* 어두운 배경 랜딩이면 위 줄 대신 아래 줄 사용
+    background:linear-gradient(to top,rgba(10,10,10,.96) 0%,rgba(10,10,10,.88) 70%,rgba(10,10,10,0) 100%); */
+    z-index:50;pointer-events:none;
+    transform:translateY(0);opacity:1;
+    transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease;
+  }
+  #kakaoFixedWrapper.hidden{transform:translateY(130%);opacity:0;pointer-events:none}
+  #kakaoFixedBtn{
+    width:100%;max-width:520px;height:64px;background:#FEE500;border:none;border-radius:16px;
+    font-size:19px;font-weight:700;color:#191919;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    transition:all .3s ease;margin:0 auto;
+    box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.05);
+    pointer-events:all;letter-spacing:-.02em;
+  }
+  #kakaoFixedBtn:hover:not(:disabled){background:#FFE812;transform:translateY(-3px);box-shadow:0 14px 36px rgba(254,229,0,.5)}
+  #kakaoFixedBtn:disabled,.kakao-normal-btn:disabled{background:#3a3a3a !important;color:#7a7a7a !important;cursor:not-allowed !important;box-shadow:none !important}
+  @media(max-width:768px){
+    #kakaoFixedWrapper{padding:14px}
+    #kakaoFixedBtn{height:60px;font-size:18px}
+  }
+
+</style>
+
+
+<!-- ══ [FIXED] 하단 고정 신청 버튼 ══ -->
+<div id="kakaoFixedWrapper">
+  <button type="button" id="kakaoFixedBtn" disabled="">
+    <svg viewBox="0 0 24 24" fill="none" style="width:26px;height:26px"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg>
+    <span id="kakaoFixedBtnText">카톡으로 신청하기</span>
+  </button>
+</div>
+
+
+<!-- ══ 카카오싱크 신청 처리 (리드젠 + 구글시트) ══ -->
 <script>
+(function() {
+    // ===== 신청 설정 =====
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbw-ljqZ2dQpaiAMwbOqQcbpt5Fg8Nm9l9KFFnHc_AuwsO0V3efuGiNh4TQG9QZ-vA9a/exec';
+    const USE_GOOGLE_SHEET = true;
+    const UTM_SOURCE = '맘스크루';                        // ★ 랜딩/광고별로 변경
+    const COMPLETE_PAGE_URL = 'https://leadgeny.kr/i/FIT';   // 파이업 전자책 제안 페이지 공개 주소
+
+    // ===== 리드젠 저장소 설정 - 필요한 것만 활성화하세요! =====
+    const LEADGEN_CONFIGS = [
+        {
+            enabled: true,  // 1) 부업 카씽 메인저장소 (필수 - 변경 금지)
+            seq: '4e7a6b334e7a513d',
+            isMain: true   // 채널 추가 여부 판단용 (메인 DB 전용)
+        },
+        {
+            enabled: true,  // 2) 부업F0_유입통합
+            seq: '4e7a6b334e7a4d3d',
+            isMain: false
+        },
+        {
+            enabled: false, // 3) 육성+퍼널 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        },
+        {
+            enabled: false, // 4) 퍼널 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        },
+        {
+            enabled: false, // 5) 광고관리 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        }
+    ];
+
+    // ===== 아래는 수정하지 마세요 =====
+    const APP_KEY = '5deac49d52b2a0a134a3f6b60eedf97a';
+    const BTN_TEXT = '카톡으로 신청하기';
+
+    const normalBtns = document.querySelectorAll('.kakao-normal-btn');
+    const fixedBtn = document.getElementById('kakaoFixedBtn');
+    const fixedBtnText = document.getElementById('kakaoFixedBtnText');
+    let isProcessing = false;
+
+    if (!window.Kakao) {
+        const sc = document.createElement('script');
+        sc.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
+        sc.onload = () => { Kakao.init(APP_KEY); enableButtons(); };
+        sc.onerror = () => console.error('카카오 SDK 로드 실패');
+        document.head.appendChild(sc);
+    } else {
+        if (!Kakao.isInitialized()) Kakao.init(APP_KEY);
+        enableButtons();
+    }
+    function enableButtons(){
+        normalBtns.forEach(b => { b.disabled = false; });
+        if (fixedBtn) fixedBtn.disabled = false;
+    }
+    function disableButtons(){
+        normalBtns.forEach(b => { b.disabled = true; const t=b.querySelector('.kakao-btn-text'); if(t)t.textContent='신청중...'; });
+        if (fixedBtn) { fixedBtn.disabled = true; fixedBtnText.textContent = '신청중...'; }
+    }
+    function restoreButtons(){
+        normalBtns.forEach(b => { b.disabled = false; const t=b.querySelector('.kakao-btn-text'); if(t)t.textContent=BTN_TEXT; });
+        if (fixedBtn) { fixedBtn.disabled = false; fixedBtnText.textContent = BTN_TEXT; }
+    }
+    function saveToGoogleSheet(u, consultType){
+        if(!USE_GOOGLE_SHEET) return;
+        try{
+            const params = new URLSearchParams({
+                name: u.name||'', phone: u.phone||'', email: u.email||'',
+                kakaoId: String(u.id)||'', source: UTM_SOURCE||'', interest: consultType||'',
+                ua: navigator.userAgent||''   // 시트 I열(디바이스) 기록용
+            }).toString();
+            const url = GOOGLE_SHEET_URL + '?' + params;
+            // keepalive: 완료페이지로 바로 이동해도 전송이 끊기지 않게 함
+            try { fetch(url, { mode:'no-cors', keepalive:true }).catch(() => { new Image().src = url; }); }
+            catch(_) { new Image().src = url; }
+        }catch(e){ console.error('구글 시트 오류:',e); }
+    }
+    function sendToLeadgen(u, consultType){
+        LEADGEN_CONFIGS.filter(c => c.enabled && c.seq).forEach((cfg, i) => {
+            const fd = new FormData();
+            fd.append('seq', cfg.seq);
+            fd.append('nm', u.name);
+            fd.append('hp', u.phone);
+            fd.append('em', u.email);
+            fd.append('v_birth', String(u.id));
+            fd.append('etc', consultType||'');
+            fd.append('result_url', COMPLETE_PAGE_URL);
+            fetch('https://leadgeny.kr/check/', { method:'POST', body:fd, keepalive:true })   // 페이지 이동 중에도 전송 유지
+              .catch(e => console.error('리드젠 오류 (그룹 '+(i+1)+'):', e));
+        });
+    }
+    async function handleKakaoLogin(){
+        if (isProcessing) return;
+        isProcessing = true; disableButtons();
+        try {
+            await Kakao.Auth.login({
+                scope: 'name,phone_number,account_email',
+                success: processAfterLogin,
+                fail: (err) => { console.error('로그인 실패:',err); isProcessing=false; restoreButtons(); }
+            });
+        } catch(e){
+            if (Kakao.Auth.getAccessToken()) processAfterLogin();
+            else { isProcessing=false; restoreButtons(); }
+        }
+    }
+    async function processAfterLogin(){
+        try {
+            const r = await Kakao.API.request({ url:'/v2/user/me' });
+            const u = {
+                id: r.id,
+                name: r.kakao_account?.name || '',
+                phone: r.kakao_account?.phone_number || '',
+                email: r.kakao_account?.email || ''
+            };
+            if (u.phone.startsWith('+82 ')) u.phone = '0' + u.phone.substring(4);
+            // 상담 유형은 비워 두고 기존 저장소에 신청 정보를 전송합니다.
+            saveToGoogleSheet(u, '');
+            sendToLeadgen(u, '');
+
+            normalBtns.forEach(button => {
+                const label = button.querySelector('.kakao-btn-text');
+                if (label) label.textContent = '이동중...';
+            });
+            if (fixedBtnText) fixedBtnText.textContent = '이동중...';
+            window.location.assign(COMPLETE_PAGE_URL);
+        } catch(e){
+            console.error('처리 오류:',e);
+            isProcessing = false; restoreButtons();
+        }
+    }
+
+    normalBtns.forEach(b => b.addEventListener('click', handleKakaoLogin));
+    if (fixedBtn) fixedBtn.addEventListener('click', handleKakaoLogin);
+    // 완료페이지에서 뒤로가기로 돌아왔을 때 버튼이 '이동중...'으로 잠겨 있지 않게 복구
+    window.addEventListener('pageshow', e => { if (e.persisted) { isProcessing = false; restoreButtons(); } });
+})();
+</script>
+<script>
+/* 미리보기(카카오 도메인 미등록 환경)에서 SDK가 막히면 버튼이 잠긴 채 남지 않도록, 6초 뒤에도 SDK가 없으면 가치부업 단톡방으로 연결 */
+setTimeout(()=>{if(window.Kakao)return;document.querySelectorAll('.kakao-normal-btn,#kakaoFixedBtn').forEach(btn=>{const a=document.createElement('a');a.href='https://invite.kakao.com/tc/7e9tbKcgbd';a.target='_blank';a.rel='noopener';a.className=btn.className;if(btn.id)a.id=btn.id;a.innerHTML=btn.innerHTML;a.style.textDecoration='none';btn.replaceWith(a)})},6000);
+</script>
+<script>
+{const w=document.getElementById('kakaoFixedWrapper');if(w){const vis=new Set();const io2=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));w.classList.toggle('hidden',vis.size>0)});document.querySelectorAll('.hero .cta-wrap,.endcta,footer').forEach(el=>io2.observe(el))}}
+</script><script>
+(function(){
+var hd=document.getElementById('hd');function sc(){hd.classList.toggle('sc',scrollY>20)}sc();addEventListener('scroll',sc,{passive:true});
+var b=document.querySelector('.burger'),m=document.getElementById('mnav');
+b.addEventListener('click',function(){var o=!m.classList.contains('open');m.classList.toggle('open',o);document.body.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.body.style.overflow=o?'hidden':''});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+function spy(items,links,cls){var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;links.forEach(function(a){var on=a.getAttribute('href')==='#'+id;a.classList.toggle(cls,on);if(on&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})}})},{rootMargin:'-45% 0px -50% 0px'});items.forEach(function(el){io3.observe(el)})}
+var pl=[].slice.call(document.querySelectorAll('.pill a'));if(pl.length)spy([].slice.call(document.querySelectorAll('.svc')),pl,'on');
+var vn=[].slice.call(document.querySelectorAll('.vnav a'));if(vn.length)spy([].slice.call(document.querySelectorAll('.val')),vn,'on');
+var rows=[].slice.call(document.querySelectorAll('.tl .row'));if(rows.length){var io4=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-30% 0px -35% 0px'});rows.forEach(function(r){io4.observe(r)})}
+})();
+</script><script>
 (function(){
 var reel=document.getElementById('reel');if(!reel)return;
 var cards=[].slice.call(reel.querySelectorAll('.card'));var N=cards.length,PITCH=196,LOOP=N*PITCH;
