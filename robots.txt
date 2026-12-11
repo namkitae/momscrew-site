@@ -59,4 +59,6 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
+#DaumWebMasterTool:04b31e2295d9d3879762371a3ed65a8ceece618275bcf569ea58e8f82bda3828:m1kAuN4/ycfn4VIxFsfN/g==
+
 Sitemap: https://xn--5h5bv4an8u.com/sitemap.xml
