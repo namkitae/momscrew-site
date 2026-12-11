@@ -1,10 +1,23 @@
 User-agent: *
 Allow: /
+Disallow: /sw.js
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 User-agent: Yeti
 Allow: /
 
-User-agent: Googlebot
+User-agent: Daum
+Allow: /
+
+User-agent: Daumoa
 Allow: /
 
 User-agent: Bingbot
@@ -16,13 +29,34 @@ Allow: /
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-User
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://xn--5h5bv4an8u.com/sitemap.xml
