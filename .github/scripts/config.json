@@ -1,0 +1,22 @@
+{
+ "domain": "https://xn--5h5bv4an8u.com",
+ "og_default": "https://xn--5h5bv4an8u.com/og-momscrew-v6.jpg",
+ "fg": "#08482D",
+ "kbtn": "<a class=\"kakao-normal-btn kakao-cta \" href=\"https://pf.kakao.com/_ysTeX/chat\" target=\"_blank\" rel=\"noopener\"><svg class=\"kicon\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#191919\"></circle><path d=\"M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z\" fill=\"#FEE500\"></path></svg><span class=\"kakao-btn-text\">카톡으로 문의하기</span></a>",
+ "own_paths": [
+  "/",
+  "/crew/",
+  "/pieup/",
+  "/ddbu/",
+  "/reelfix/",
+  "/income/",
+  "/benefit/"
+ ],
+ "remap": {
+  "/mentor/": "/crew/",
+  "/faq/": "/#faq"
+ },
+ "keep_dirs": [
+  "mom-sidejob"
+ ]
+}

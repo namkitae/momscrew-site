@@ -1,0 +1,40 @@
+name: 부업가이드 동기화 (pie-up.kr → 파이업.com)
+
+on:
+  schedule:
+    - cron: '30 23 * * *'   # 매일 08:30 KST (pie-up.kr 새 글 07:37 발행 후)
+    - cron: '30 11 * * *'   # 매일 20:30 KST (낮에 고친 글 반영)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-guides
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: namkitae/pie-up-kr
+          path: _src
+      - name: 가이드 옮기기
+        run: python3 .github/scripts/sync_guides.py _src .
+      - name: 바뀐 내용 올리기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -rf _src
+          git config user.name "momscrew-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "부업가이드 동기화 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git push
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true

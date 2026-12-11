@@ -61,6 +61,8 @@ html.norb .rb{display:none}
 html.pc .mo-t,html:not(.pc) .pc-t{display:none}
 .rb .x:hover{background:rgba(0,0,0,.08)}
 /* 바로가기 안내 창 */
+#pwToast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:90;background:#fff;color:#0B0F0C;font-weight:800;font-size:15px;padding:14px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:92vw;text-align:center}
+#pwToast.on{opacity:1;transform:translate(-50%,0)}
 .pw{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;padding:16px}
 .pw.open{display:flex}
 .pw .bx{width:100%;max-width:440px;background:#fff;color:#101410;border-radius:22px;padding:28px 24px 22px;position:relative;margin-bottom:max(8px,env(safe-area-inset-bottom))}
@@ -179,6 +181,61 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:64px 0 120px;color:#9AA
 footer .co{font-size:22px;font-weight:800;color:#fff;margin:0 0 14px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0}
 footer nav a{text-decoration:none;color:#C7CEC7;font-weight:600}
+/* 수익 구조 */
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 0}
+.inc .c{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:26px 22px;background:rgba(255,255,255,.03)}
+.inc .c.hot{background:#BEEB8C;color:#0B0F0C;border-color:#BEEB8C}
+.inc .c small{display:block;font-size:15px;font-weight:700;opacity:.8;margin-bottom:10px}
+.inc .c b{display:block;white-space:nowrap;font-size:clamp(24px,2.3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.15}
+.inc .c span{display:block;margin-top:10px;font-size:15px;line-height:1.55;opacity:.8}
+.punch{margin:44px 0 0;padding:26px 28px;border-left:6px solid #BEEB8C;background:rgba(190,235,140,.08);font-size:clamp(20px,2.1vw,26px);line-height:1.6;font-weight:700}
+.punch em{font-style:normal;color:#BEEB8C}
+.easy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.easy div{border-top:2px solid #BEEB8C;padding-top:16px}
+.easy b{display:block;font-size:20px;margin-bottom:8px}
+.easy p{margin:0;font-size:16px;line-height:1.65;color:rgba(255,255,255,.72)}
+@media(max-width:900px){.inc{grid-template-columns:1fr 1fr}.easy{grid-template-columns:1fr}}
+@media(max-width:520px){.inc{grid-template-columns:1fr}}
+/* 부업 가이드 (pie-up.kr 동기화) */
+.paper .art.gart{display:block}
+.gart{font-size:17px;line-height:1.85;color:#1d221d}
+.gart h2{margin:44px 0 14px;font-size:clamp(22px,2.4vw,28px);font-weight:900;letter-spacing:-.02em;line-height:1.4;color:#0B0F0C}
+.gart h3{margin:28px 0 10px;font-size:20px;font-weight:800}
+.gart p{margin:0 0 16px}
+.gart a{color:#08482D;font-weight:700}
+.gart .meta{font-size:14px;color:#6B726B;margin-bottom:18px}
+.gart .answer{background:#fff;border-left:6px solid #08482D;border-radius:0 14px 14px 0;padding:20px 22px;margin:0 0 12px;line-height:1.8}
+.gart ul,.gart ol{padding-left:22px;margin:0 0 18px}.gart li{margin:6px 0}
+.gart .tw{overflow-x:auto;margin:8px 0 18px}
+.gart table{width:100%;min-width:560px;border-collapse:collapse;background:#fff;font-size:15px;line-height:1.6}
+.gart th{background:#08482D;color:#fff;text-align:left;padding:12px 14px;font-weight:700}
+.gart td{padding:12px 14px;border-bottom:1px solid #DCE3D2;vertical-align:top}
+.gart .src{margin:28px 0 0;padding:18px 20px;background:#EBF1E1;border-radius:14px;font-size:14px;line-height:1.75;color:#3F443F}
+.gart .btns{margin:28px 0}
+.gart .next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gart .next a{display:block;background:#fff;border:1px solid #DCE3D2;border-radius:14px;padding:14px 16px;color:#101410;text-decoration:none;font-size:15px;line-height:1.5}
+.gart .next a:hover{border-color:#08482D}
+.gfaq{margin-top:48px}.gfaq h2{margin-top:6px}
+.gfaq details{background:#fff;border:1px solid #DCE3D2;border-radius:14px;padding:16px 18px;margin:0 0 10px}
+.gfaq summary{cursor:pointer;font-weight:800;font-size:17px;list-style-position:outside}
+.gfaq details p{margin:10px 0 0;color:#3F443F}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.gchips a{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;text-decoration:none;color:#fff}
+.gchips a:hover{border-color:#BEEB8C;color:#BEEB8C}
+.gsec{padding:72px 0;border-top:1px solid rgba(255,255,255,.08)}
+.gsec h2{margin:10px 0 8px;font-size:clamp(28px,3.4vw,42px);font-weight:900;letter-spacing:-.02em}
+.gsec .mut{margin:0 0 32px;font-size:18px}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.gcard{display:block;text-decoration:none;color:#fff}
+.gcard .gi{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:18px;background:#1c2a20;margin-bottom:14px}
+.gcard .gi img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gcard:hover .gi img{transform:scale(1.04)}
+.gcard small{display:flex;gap:10px;font-size:14px;font-weight:700;color:#BEEB8C}
+.gcard small em{font-style:normal;color:#9AA39A;font-weight:600}
+.gcard b{display:block;margin:8px 0 6px;font-size:19px;line-height:1.45}
+.gcard p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.65);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:900px){.ggrid{grid-template-columns:1fr 1fr}.gart .next{grid-template-columns:1fr}}
+@media(max-width:560px){.ggrid{grid-template-columns:1fr}}
 /* 서브페이지 */
 .sub-hero{padding:calc(180px + var(--rb)) 0 90px}
 .sub-hero .crumb{margin:0 0 26px;font-size:14px;color:#9AA39A}
@@ -236,11 +293,11 @@ footer nav a{text-decoration:none;color:#C7CEC7;font-weight:600}
 <div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwT"><div class="bx"><button class="cl" type="button" aria-label="닫기">×</button><h2 id="pwT">바탕화면 바로가기 설치</h2><p class="sub2" id="pwSub"></p><ol id="pwSteps"></ol><div class="row2" id="pwRow"></div></div></div>
 <header class="hd" id="hd"><div class="in">
 <a class="logo" href="/" aria-label="맘스크루 홈"><i aria-hidden="true">M</i>맘스크루</a>
-<nav class="gnb" aria-label="주요 메뉴"><a href="/">홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/benefit/" aria-current=page>멘티 혜택</a><a href="/guide/mom-sidejob/">부업 가이드</a></nav>
+<nav class="gnb" aria-label="주요 메뉴"><a href="/">홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/income/">수익 구조</a><a href="/benefit/" aria-current=page>멘티 혜택</a><a href="/guide/">부업 가이드</a></nav>
 <a class="kakao-normal-btn kakao-cta navk" href="https://pf.kakao.com/_ysTeX/chat" target="_blank" rel="noopener"><svg class="kicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg><span class="kakao-btn-text">카톡으로 문의하기</span></a>
 <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 </div></header>
-<nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="/">홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/benefit/" aria-current=page>멘티 혜택</a><a href="/guide/mom-sidejob/">부업 가이드</a><a class="kakao-normal-btn kakao-cta full" href="https://pf.kakao.com/_ysTeX/chat" target="_blank" rel="noopener"><svg class="kicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg><span class="kakao-btn-text">카톡으로 문의하기</span></a></nav>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴"><a href="/">홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/income/">수익 구조</a><a href="/benefit/" aria-current=page>멘티 혜택</a><a href="/guide/">부업 가이드</a><a class="kakao-normal-btn kakao-cta full" href="https://pf.kakao.com/_ysTeX/chat" target="_blank" rel="noopener"><svg class="kicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#191919"></circle><path d="M12 7C9.23858 7 7 8.73519 7 10.8846C7 12.2869 8.01088 13.4737 9.52022 14.0343L9.05493 15.7844C9.01673 15.9215 9.15429 16.0373 9.27918 15.9666L11.3804 14.6797C11.5774 14.7066 11.7823 14.7216 12 14.7216C14.7614 14.7216 17 12.986 17 10.8366C17 8.68718 14.7614 7 12 7Z" fill="#FEE500"></path></svg><span class="kakao-btn-text">카톡으로 문의하기</span></a></nav>
 <main><section class="sub-hero"><div class="wrap"><p class="lab rv">Benefit</p><h1 class="rv">단계마다 <em style="font-style:normal;color:#BEEB8C">쌓이는</em><br>크루 멘티 혜택</h1><p class="lead rv">맘스크루 멘티 혜택은 본사 혜택과 별도로 맘스크루가 드리는 지원이에요. 조건은 아래 각주에 모두 적어 두었어요.</p><img class="hero-img rv" src="/media/p04.webp" alt="노트와 스킨케어 제품, 커피가 놓인 테이블 (AI로 만든 예시 이미지)" width="1344" height="600"></div></section><section class="intro" aria-labelledby="ben-t" style="min-height:min(66vh,600px)"><p class="lab vlab">Benefit</p><div class="wrap"><h2 class="big rv" id="ben-t">가격은 그대로<br><em>지원은 더해서</em></h2><div class="chips rv" style="margin-top:36px"><span>본사 공식 가격 그대로</span><span>가입비·유지비 없음 (파이업 공식)</span><span>설명 듣고 결정</span><span>단계마다 혜택 누적</span></div></div></section>
 <section style="padding:0 0 140px"><div class="wrap"><div class="tl"><div class="row"><p class="yr" style="margin:0">설명회 참여자 전원<small>전원 제공</small></p><span class="ln" aria-hidden="true"></span><ul><li>인스타그램 카드뉴스 자동 발행기 (설명회 마지막에 제공)</li></ul></div><div class="row"><p class="yr" style="margin:0">파이업 베이직 1세트<small>시작 단계</small></p><span class="ln" aria-hidden="true"></span><ul><li>블로그 자동 포스팅 프로그램</li></ul></div><div class="row"><p class="yr" style="margin:0">스타터 (누적 3세트)<small>누적 3세트</small></p><span class="ln" aria-hidden="true"></span><ul><li>스타터 등급용 홈페이지</li><li>건강검진 할인권 1장</li></ul></div><div class="row"><p class="yr" style="margin:0">아마추어 10세트<small>누적 10세트</small></p><span class="ln" aria-hidden="true"></span><ul><li>본인 멘토 소개용 홈페이지</li><li>쇼츠 영상 생성 프로그램</li><li>맘스크루 AI 프로그램 12개월</li><li>건강검진 할인권 3장</li></ul></div><div class="row"><p class="yr" style="margin:0">라이징 30세트<small>누적 30세트</small></p><span class="ln" aria-hidden="true"></span><ul><li>마케팅 퍼널 복제 세팅(맘스크루 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템(1,000만 원 상당) + 1년 발송비 지원</li><li>AI 프로그램 12개월</li><li>건강검진 할인권 10장</li></ul></div><div class="row"><p class="yr" style="margin:0">띄부띄부 + 릴픽스 통합 패키지<small>통합 패키지</small></p><span class="ln" aria-hidden="true"></span><ul><li>띄부띄부·릴픽스 전용 홈페이지</li><li>마케팅 크루 사업 확장 지원</li><li>AI 프로그램 평생 이용</li><li>건강검진 할인권 10장</li></ul></div></div><div style="display:flex;flex-direction:column;gap:6px;margin-top:12px"><p class="fn">* 위 단계는 아래 단계 혜택을 모두 포함해요. 크루 멘티 혜택은 맘스크루가 별도로 드리는 것으로, 파이업 본사 혜택과 달라요.</p>
 <p class="fn">* 건강검진 할인권: 전국 33개 대학병원 관련 검진 할인권, 장당 50만 원 상당 안내, 양도 가능. 단계별 기준 장수만 드리며 합산하지 않아요. 세부 조건은 할인권 이용 안내를 따라요.</p>
@@ -250,7 +307,7 @@ footer nav a{text-decoration:none;color:#C7CEC7;font-weight:600}
 <p class="fn rv" style="margin-top:18px">본사 공식 가격 그대로 · 수익은 보장되지 않습니다</p></div></section></main><footer><div class="wrap">
 <p class="co">맘스크루</p>
 <p style="margin:0">맘스크루는 파이업·띄부띄부·릴픽스 크리에이터 활동을 돕는 육아맘·주부 멘토 브랜드입니다. 운영: 라이브퍼널</p>
-<nav aria-label="사이트 메뉴"><a href="/">홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/benefit/">멘티 혜택</a><a href="/guide/mom-sidejob/">부업 가이드</a></nav>
+<nav aria-label="사이트 메뉴"><a href="/">홈</a><a href="/crew/">크루 소개</a><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/income/">수익 구조</a><a href="/benefit/">멘티 혜택</a><a href="/guide/">부업 가이드</a></nav>
 <p style="margin:0">파이업·띄부띄부·릴픽스의 판매·결제·환불은 각 본사(주식회사 제이비엠파트너스) 기준을 따릅니다. 가격·조건은 본사 사정에 따라 바뀔 수 있습니다.</p>
 <p style="margin:0">수익은 활동량과 판매 상황에 따라 달라지며 보장되지 않습니다. 화장품은 질병의 예방·치료를 위한 제품이 아닙니다.</p>
 <p style="margin:0">사이트의 인물·장면 사진, 영상, 이모티콘은 AI로 만든 예시 이미지이며 실제 멘티가 아닙니다.</p>
@@ -330,13 +387,16 @@ var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform=
 var SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
 function box(sub,steps,btns){document.getElementById('pwSub').textContent=sub;document.getElementById('pwSteps').innerHTML=steps.map(function(t){return '<li><span>'+t+'</span></li>'}).join('');document.getElementById('pwRow').innerHTML=btns;pw.classList.add('open');var c=pw.querySelector('.cl');c.focus()}
 function dl(){var u=location.origin+'/',n,t;if(mac){n='맘스크루.webloc';t='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>'+u+'</string></dict></plist>\n'}else{n='맘스크루.url';t='[InternetShortcut]\r\nURL='+u+'\r\nIconFile='+location.origin+'/favicon.ico\r\nIconIndex=0\r\n'}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/octet-stream'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function toast(t){var el=document.getElementById('pwToast');if(!el){el=document.createElement('div');el.id='pwToast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},4200)}
 function open2(){
  var pc=document.documentElement.classList.contains('pc');
- if(dp){box('누르면 바탕화면에 맘스크루 바로가기가 생겨요',['아래 바로 설치를 눌러요','열리는 창에서 설치를 눌러요','바탕화면이나 시작 메뉴의 맘스크루 아이콘으로 열어요'],'<button class="bt" type="button" data-inst>바로 설치</button><button class="bt gh" type="button" data-dl>바로가기 파일 받기</button><button class="bt gh" type="button" data-x>닫기</button>');return}
+  if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
+ if(false){box('누르면 바탕화면에 맘스크루 바로가기가 생겨요',['아래 바로 설치를 눌러요','열리는 창에서 설치를 눌러요','바탕화면이나 시작 메뉴의 맘스크루 아이콘으로 열어요'],'<button class="bt" type="button" data-inst>바로 설치</button><button class="bt gh" type="button" data-dl>바로가기 파일 받기</button><button class="bt gh" type="button" data-x>닫기</button>');return}
  if(kakao&&and){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);return}
  if(inapp){box('카카오톡 같은 메신저 안 화면에서는 바로가기를 설치할 수 없어요',['오른쪽 위 또는 아래 메뉴 버튼을 눌러요',ios?'Safari로 열기를 눌러요':'다른 브라우저로 열기를 눌러요','열린 화면에서 바로가기 설치를 다시 눌러요'],'<button class="bt gh" type="button" data-x>닫기</button>');return}
  if(ios){box('Safari에서 세 번만 누르면 바탕화면에 바로가기가 생겨요',['화면 아래 공유 버튼 '+SHARE+' 을 눌러요','홈 화면에 추가를 눌러요','오른쪽 위 추가를 누르면 맘스크루 바로가기가 생겨요'],'<button class="bt gh" type="button" data-x>닫기</button>');return}
  if(and){box('브라우저 메뉴에서 바탕화면 바로가기를 설치할 수 있어요',[samsung?'화면 아래 메뉴 ☰ 를 눌러요':'오른쪽 위 메뉴 ⋮ 를 눌러요',samsung?'현재 페이지 추가에서 홈 화면을 눌러요':'홈 화면에 추가를 눌러요','추가를 누르면 바탕화면에 맘스크루 바로가기가 생겨요'],'<button class="bt gh" type="button" data-x>닫기</button>');return}
+ if(pc){dl();toast('맘스크루 바로가기 파일을 받았어요 · 바탕화면으로 옮겨 두면 끝');return}
  box('바로가기 파일을 받아 바탕화면에 두면 끝이에요',['아래 바로가기 파일 받기를 눌러요','받은 맘스크루 파일을 바탕화면으로 옮겨요','더블클릭하면 맘스크루가 바로 열려요'],'<button class="bt" type="button" data-dl>바로가기 파일 받기</button><button class="bt gh" type="button" data-x>닫기</button>')}
 if(rb){document.getElementById('pwBtn').addEventListener('click',open2);rb.querySelector('.x').addEventListener('click',function(){document.documentElement.classList.add('norb');try{sessionStorage.setItem('rbClosed','1')}catch(e){}})}
 pw.addEventListener('click',function(e){if(e.target===pw||e.target.closest('.cl,[data-x]'))pw.classList.remove('open');if(e.target.closest('[data-dl]'))dl();if(e.target.closest('[data-inst]')&&dp){pw.classList.remove('open');dp.prompt();dp.userChoice.then(function(){dp=null})}});
