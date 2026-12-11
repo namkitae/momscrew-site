@@ -154,7 +154,7 @@ body.menu .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .chips span{font-size:15px;font-weight:600;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;color:rgba(255,255,255,.85)}
 /* 혜택 타임라인 (보이는 단계만 진하게) */
 .tl{position:relative}
-.tl .row{display:grid;grid-template-columns:240px 1px minmax(0,1fr);gap:0 48px;padding:0 0 64px;color:rgba(255,255,255,.4);transition:color .4s}
+.tl .row{display:grid;grid-template-columns:240px 1px minmax(0,1fr);gap:0 48px;padding:0 0 64px;color:#fff}
 .tl .row.on{color:#fff}
 .tl .row .yr{font-size:22px;font-weight:800;line-height:1.4}
 .tl .row .yr small{display:block;font-size:15px;font-weight:600;color:inherit;opacity:.75;margin-top:4px}
@@ -181,6 +181,20 @@ footer{border-top:1px solid rgba(255,255,255,.1);padding:64px 0 120px;color:#9AA
 footer .co{font-size:22px;font-weight:800;color:#fff;margin:0 0 14px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0}
 footer nav a{text-decoration:none;color:#C7CEC7;font-weight:600}
+/* 맘스크루만의 혜택 강조 */
+.only{color:#FF9A6B!important}
+.onlyb{display:inline-flex;align-items:center;gap:6px;background:#FF9A6B;color:#0B0F0C;font-size:13px;font-weight:900;letter-spacing:.04em;border-radius:999px;padding:5px 12px;vertical-align:middle}
+.onlyban{margin:0 0 64px;padding:34px 36px;border:2px solid #FF9A6B;border-radius:26px;background:rgba(255,154,107,.08)}
+.onlyban h3{margin:14px 0 10px;font-size:clamp(28px,3.6vw,46px);font-weight:900;letter-spacing:-.02em;line-height:1.25;color:#FF9A6B}
+.onlyban p{margin:0;font-size:clamp(17px,1.7vw,20px);line-height:1.7;color:rgba(255,255,255,.8)}
+.tl .row ul li{color:#FF9A6B;font-weight:800;font-size:clamp(19px,1.8vw,23px)}
+.tl .row{opacity:.45;transition:opacity .4s}
+.tl .row.on{opacity:1}
+.tl .row .tag{display:inline-block;margin-top:10px}
+.svc .stat.ostat dt{color:#FF9A6B!important}
+.svc .stat.ostat dd{color:#FF9A6B}
+.svc.light .stat.ostat dt,.svc.light .stat.ostat dd{color:#D9531E!important}
+.tb tr.only th,.tb tr.only td{color:#FF9A6B;font-weight:800}
 /* 수익 구조 */
 .inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0 0}
 .inc .c{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:26px 22px;background:rgba(255,255,255,.03)}
