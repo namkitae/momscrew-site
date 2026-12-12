@@ -154,7 +154,7 @@ def main(src, site):
             p = os.path.join(gdir, d)
             if os.path.isdir(p) and d not in slugs and d not in keep:
                 shutil.rmtree(p)
-    org = {"@type": "Organization", "@id": cfg['domain'] + "/#org", "name": "맘스크루", "url": cfg['domain'] + "/"}
+    org = {"@type": "Organization", "@id": cfg['domain'] + "/#org", "name": "맘스크루", "url": cfg['domain'] + "/", "knowsAbout": ["파이업", "띄부띄부", "릴픽스", "육아맘 부업", "주부 부업"]}
     for slug in slugs:
         sp = os.path.join(src, 'guide', slug, 'index.html')
         if not os.path.exists(sp):
@@ -199,8 +199,8 @@ def main(src, site):
              for i, cd in enumerate([cd for g in groups for cd in g['cards']])]
     ld = {"@context": "https://schema.org", "@graph": [org, {"@type": "CollectionPage", "name": "부업 가이드", "url": cfg['domain'] + '/guide/',
                                                              "description": lead, "mainEntity": {"@type": "ItemList", "itemListElement": items}}]}
-    out = page(shell, cfg, title='부업 가이드 | 육아맘·주부 부업부터 파이업·띄부띄부·릴픽스까지 | 맘스크루', desc=lead, path='/guide/',
-               canonical=cfg['domain'] + '/guide/', og=cfg['og_default'], keywords='', ld=ld, main=mn)
+    out = page(shell, cfg, title='파이업·띄부띄부·릴픽스 부업 가이드 | 육아맘·주부 부업 | 맘스크루', desc=lead, path='/guide/',
+               canonical=cfg['domain'] + '/guide/', og=cfg['og_default'], keywords='파이업, 띄부띄부, 릴픽스, 파이업 부업, 띄부띄부 부업, 릴픽스 부업, 육아맘 부업, 주부 부업', ld=ld, main=mn)
     write(os.path.join(gdir, 'index.html'), out)
     write(os.path.join(cfgdir, 'guides.json'), json.dumps({'slugs': slugs}, ensure_ascii=False, indent=1))
     print('synced', len(slugs), 'guides')
