@@ -118,13 +118,15 @@ def nav_fix(s, cur=''):
     return s
 
 
-NAV_CSS = '<style id="edu-nav-fix">@media(max-width:1320px){.gnb{gap:20px}.gnb a{font-size:16px}}@media(max-width:1180px){.gnb{gap:14px}.gnb a{font-size:14.5px}}</style>'
+NAV_CSS = '<style id="edu-nav-fix">@media(max-width:1320px){.gnb{gap:20px}.gnb a{font-size:16px}}@media(max-width:1180px){.gnb{gap:14px}.gnb a{font-size:14.5px}}.mnav{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;gap:2px;-webkit-mask-image:linear-gradient(to bottom,transparent calc(84px + var(--rb,0px)),#000 calc(104px + var(--rb,0px)));mask-image:linear-gradient(to bottom,transparent calc(84px + var(--rb,0px)),#000 calc(104px + var(--rb,0px)))}.mnav a{font-size:24px;padding:10px 0}.mnav a[href$="-edu/"]{font-size:18px;font-weight:700;color:rgba(255,255,255,.78);padding:9px 0}.mnav a[href$="-edu/"][aria-current]{color:#BEEB8C}@media(max-height:700px){.mnav a{font-size:21px;padding:8px 0}}</style>'
 
 
 def css_fix(s):
     """메뉴가 9개로 늘어 좁은 PC 폭에서 간격·글자 크기를 줄인다."""
-    if 'id="edu-nav-fix"' in s or '<nav class="gnb"' not in s:
+    if '<nav class="gnb"' not in s:
         return s
+    if 'id="edu-nav-fix"' in s:
+        return re.sub(r'<style id="edu-nav-fix">.*?</style>', lambda m: NAV_CSS, s, count=1, flags=re.S)
     return s.replace('</head>', NAV_CSS + '\n</head>', 1)
 
 
