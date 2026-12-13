@@ -7,9 +7,21 @@ import json, re, glob, os, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = 'https://xn--5h5bv4an8u.com'
 KAKAO = 'https://pf.kakao.com/_ysTeX/chat'
-LOGIN = {'ddbu': '', 'reelfix': ''}
+LOGIN = {'pieup': '', 'ddbu': '', 'reelfix': ''}
 
 P = {
+ 'pieup': dict(path='/pieup-edu/', name='파이업', h1='파이업 공식 교육센터', lab='Academy · PIEUP',
+   title='파이업 공식 교육센터 | 크리에이터 세트·수익 구조·홍보·등급 과정 | 맘스크루',
+   desc='파이업 공식 교육센터는 맘스크루가 운영하는 파이업 교육생 학습 공간이에요. 크리에이터 세트 시작, 수익 구조와 제품 이해, 홍보 콘텐츠, 등급 성장까지 단계별 교육 과정을 안내해요.',
+   kw='파이업, 파이업 공식 교육센터, 파이업 교육, 파이업 교육센터, 파이업 크리에이터 교육, 파이업 등급, 맘스크루',
+   lead='파이업 교육생이 크리에이터 세트로 시작해 제품 이해와 홍보 콘텐츠, 등급 성장까지 단계별로 배우는 곳이에요. 한 명의 멘토가 아닌 맘스크루 마케팅 크루가 함께해요.',
+   img=None,
+   steps=[('01 크리에이터 세트로 시작', '베이직 1세트 365,000원부터 시작하고 크리에이터 신청은 선택이에요'), ('02 수익·제품 이해', '세트 소개·링크·등급·기여 장려금 구조와 제품을 익혀요'),
+          ('03 홍보 콘텐츠 만들기', '블로그·인스타 등 내 채널에 제품 홍보 콘텐츠를 올려요'), ('04 등급 성장', '직접 소개 실적이 쌓이면 베이직 스타터 아마추어로 올라가요')],
+   faq=[('파이업 공식 교육센터는 누가 이용하나요?', '맘스크루와 함께 파이업을 시작한 교육생이 로그인해서 이용해요. 로그인 페이지는 준비 중이며, 지금은 카톡으로 안내해요.'),
+        ('본사 교육과 무엇이 다른가요?', '본사 교육(베이직 1강 수익·2강 제품·3강 홍보)은 크리에이터 세트를 구매한 분께 본사가 제공해요. 교육센터는 그 위에 맘스크루가 실행 자료와 마케팅 크루 지원을 더해요.'),
+        ('가입비나 유지비가 있나요?', '파이업 공식 안내 기준으로 가입비·유지비·교육비가 없고 등급 유지를 위한 의무 구매도 없어요. 시작은 크리에이터 세트 구매로 해요.')],
+   other=('/ddbu-edu/', '띄부띄부 공식 교육센터'), more='/pieup/'),
  'ddbu': dict(path='/ddbu-edu/', name='띄부띄부', h1='띄부띄부 공식 교육센터', lab='Academy · DDBU',
    title='띄부띄부 공식 교육센터 | 트레이닝·일감·지정작가 과정 | 맘스크루',
    desc='띄부띄부 공식 교육센터는 맘스크루가 운영하는 띄부띄부 교육생 학습 공간이에요. 트레이닝부터 블로그 포트폴리오, 일감, 지정작가 승급까지 단계별 교육 과정을 안내해요.',
@@ -38,7 +50,7 @@ P = {
 
 
 def main_html(c):
-    url = LOGIN['ddbu' if c['path'] == '/ddbu-edu/' else 'reelfix']
+    url = LOGIN[c['path'].strip('/').replace('-edu', '')]
     login = (f'<a class="btn-login" href="{url}" rel="nofollow">교육생 로그인</a>' if url
              else '<span class="btn-login off" aria-disabled="true">교육생 로그인 · 준비 중</span>')
     img = f'<img class="hero-img rv" src="{c["img"][0]}" alt="{c["img"][1]}" width="1344" height="600">' if c['img'] else ''
@@ -50,7 +62,7 @@ def main_html(c):
             f'.edu-tabs a{{padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-size:15px}}.edu-tabs a[aria-current]{{background:#BEEB8C;color:#0B0F0C;border-color:#BEEB8C;font-weight:700}}</style>'
             f'<section class="sub-hero"><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="/">홈</a> › {c["h1"]}</nav>'
             f'<p class="lab rv">{c["lab"]}</p><h1 class="rv">{c["h1"]}</h1><p class="lead rv">{c["lead"]}</p>'
-            f'<nav class="edu-tabs rv" aria-label="교육센터"><a href="/ddbu-edu/"{" aria-current=page" if c["path"]=="/ddbu-edu/" else ""}>띄부띄부 공식 교육센터</a>'
+            f'<nav class="edu-tabs rv" aria-label="교육센터"><a href="/pieup-edu/"{" aria-current=page" if c["path"]=="/pieup-edu/" else ""}>파이업 공식 교육센터</a><a href="/ddbu-edu/"{" aria-current=page" if c["path"]=="/ddbu-edu/" else ""}>띄부띄부 공식 교육센터</a>'
             f'<a href="/reelfix-edu/"{" aria-current=page" if c["path"]=="/reelfix-edu/" else ""}>릴픽스 공식 교육센터</a></nav>'
             f'<div class="edu-btns rv">{login}<a class="kakao-normal-btn kakao-cta" href="{KAKAO}" target="_blank" rel="noopener"><span class="kakao-btn-text">카톡으로 문의하기</span></a></div>{img}</div></section>'
             f'<section style="padding:100px 0;border-top:1px solid rgba(255,255,255,.08)"><div class="wrap"><p class="lab rv">Course</p>'
@@ -92,15 +104,17 @@ def head_fix(h, c):
 
 
 def nav_fix(s, cur=''):
-    """메뉴에 교육센터 추가 (이미 있으면 건너뜀). PC 상단은 '공식 교육센터' 하나, 모바일·푸터는 2개."""
-    if '/ddbu-edu/' in s and 'class="gnb"' in s and '>공식 교육센터<' in s:
-        return s
+    """메뉴에 교육센터 추가 (이미 있으면 갱신). PC 상단은 '공식 교육센터' 하나(→ /pieup-edu/), 모바일·푸터는 3개."""
     ac = ' aria-current=page' if cur else ''
-    s = re.sub(r'(<nav class="gnb"[^>]*>.*?)(</nav>)', lambda m: m.group(1) + f'<a href="/ddbu-edu/"{ac}>공식 교육센터</a>' + m.group(2), s, count=1, flags=re.S)
-    two = (f'<a href="/ddbu-edu/"{" aria-current=page" if cur=="ddbu" else ""}>띄부띄부 공식 교육센터</a>'
-           f'<a href="/reelfix-edu/"{" aria-current=page" if cur=="reelfix" else ""}>릴픽스 공식 교육센터</a>')
-    s = re.sub(r'(<nav class="mnav"[^>]*>.*?<a href="/guide/"[^>]*>부업 가이드</a>)', lambda m: m.group(1) + two, s, count=1, flags=re.S)
-    s = re.sub(r'(<nav aria-label="사이트 메뉴">.*?)(</nav>)', lambda m: m.group(1) + two.replace(' aria-current=page', '') + m.group(2), s, count=1, flags=re.S)
+    three = ''.join(f'<a href="/{k}-edu/"{" aria-current=page" if cur == k else ""}>{n} 공식 교육센터</a>'
+                    for k, n in (('pieup', '파이업'), ('ddbu', '띄부띄부'), ('reelfix', '릴픽스')))
+    # 예전 링크 제거 (상단 · 모바일 · 푸터 메뉴 안에서만. 교육센터 페이지의 전환 탭은 건드리지 않음)
+    old = re.compile(r'<a href="/(?:pieup|ddbu|reelfix)-edu/"(?: aria-current=page)?>(?:(?:파이업|띄부띄부|릴픽스) )?공식 교육센터</a>')
+    for pat in (r'<nav class="gnb"[^>]*>.*?</nav>', r'<nav class="mnav"[^>]*>.*?</nav>', r'<nav aria-label="사이트 메뉴">.*?</nav>'):
+        s = re.sub(pat, lambda m: old.sub('', m.group(0)), s, count=1, flags=re.S)
+    s = re.sub(r'(<nav class="gnb"[^>]*>.*?)(</nav>)', lambda m: m.group(1) + f'<a href="/pieup-edu/"{ac}>공식 교육센터</a>' + m.group(2), s, count=1, flags=re.S)
+    s = re.sub(r'(<nav class="mnav"[^>]*>.*?<a href="/guide/"[^>]*>부업 가이드</a>)', lambda m: m.group(1) + three, s, count=1, flags=re.S)
+    s = re.sub(r'(<nav aria-label="사이트 메뉴">.*?)(</nav>)', lambda m: m.group(1) + three.replace(' aria-current=page', '') + m.group(2), s, count=1, flags=re.S)
     return s
 
 
